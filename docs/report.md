@@ -34,3 +34,8 @@ On 25 November 2026 the PHP lint, MariaDB schema import, 10 public HTTP checks, 
 
 ### Local demonstration on 28 November 2026
 On the Windows demo machine, PHP 8.4.28 served the OneDrive checkout on loopback port 8000 with MariaDB 13.1.2 on loopback port 3307. All ten public smoke checks passed. A customer registered, signed in and confirmed two medium oat cappuccinos with vanilla for 490 KGS. A separately signed-in staff user advanced the order from placed through preparing to ready. The customer's activity page displayed Ready for that same receipt.
+
+## Django event registration
+From the PHP menu, Events opens the Django service on port 8002. Django Admin publishes events. A GET request lists future published events, and a POST validates the name, email and CSRF token before saving an RSVP. The foreign key connects each RSVP to one event. A row lock serializes signups and a unique event/email constraint enforces one seat per email. The staff guest list requires a Django staff account. Both frameworks share MariaDB; each owns its tables and uses separate sessions.
+
+Local MariaDB checks on 29 November 2026 passed for successful signup, duplicate email, full events, invalid email, unpublished and past events, missing CSRF token, and anonymous access to admin.

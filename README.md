@@ -1,5 +1,5 @@
 # Coffee Corner
-Café ordering and table reservations · Web and Internet Technologies · UCA Naryn
+Café ordering, table reservations and events · Web and Internet Technologies · UCA Naryn
 
 Browse the searchable menu, customise drinks and preview prices in Kyrgyz som. Sign in to place a pickup order, view its status, reserve a table or cancel an eligible order or booking. The staff desk manages the preparation queue, daily bookings and café menu.
 
@@ -23,6 +23,18 @@ Browse the searchable menu, customise drinks and preview prices in Kyrgyz som. S
 
 ### Start the Windows demo
 Once the local database is running, open PowerShell in the repository root and run `./scripts/start-local.ps1`. If PHP is outside PATH, pass the executable explicitly (for XAMPP, `./scripts/start-local.ps1 -Php C:\xampp\php\php.exe`). The launcher serves only the public folder on the loopback interface. Open http://127.0.0.1:8000/menu.php. Use Ctrl+C in that terminal to stop the web server.
+
+## Café events with Django
+The **Events** navigation link opens a second local service on port 8002. Visitors can reserve one seat per email for an upcoming published event. Django Admin lets event staff publish workshops and see the guest list. Django event staff use their own login; public RSVPs take a name and email. PHP continues to process drink orders and table bookings in the same MariaDB database.
+
+1. Install Python 3.13. In the repository root on Windows run `py -3.13 -m venv .venv`, then `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`. On Linux use python3 and .venv/bin/python.
+2. For local development, create a dedicated database login for the new module. Set CAFE_DB_USER, CAFE_DB_PASSWORD, CAFE_DB_PORT and CAFE_SECRET_KEY in your shell, or put those keys in a local JSON file. Default port is 3306. Generate a secret with `python -c "import secrets; print(secrets.token_urlsafe(48))"`. Store secrets outside synced folders where possible and point CAFE_EVENTS_CONFIG at the file. The default fallback is the Git-ignored config/events.local.json.
+3. Using a migration account with schema privileges on coffee_corner, run `.\.venv\Scripts\python.exe manage.py migrate`. Django creates events_event, events_rsvp and its own authentication/admin tables. Switch to a runtime login with SELECT, INSERT, UPDATE and DELETE on the events_, django_ and auth_ tables. The existing PHP schema and login remain separate.
+4. Run `.\.venv\Scripts\python.exe manage.py createsuperuser` to create a local event administrator. Start the service with `.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8002 --insecure`. The flag serves the admin static assets for the local demo. Start PHP on port 8000 as described above.
+5. Open http://localhost:8002/admin/, add an event with a future start time in Naryn, a positive capacity, and Published checked. Visit http://localhost:8002/, open the event and submit an RSVP. Refresh the admin guest list. Repeat with the same email to demonstrate validation.
+6. Run `python manage.py test events` using a development account allowed to create the disposable test database. CI tests Django and PHP against MariaDB.
+
+If the PHP or Django service uses a different address, set CAFE_PHP_HOME for Django or CAFE_EVENTS_URL for PHP before starting the relevant process.
 
 ## Upgrading the first milestone
 The core schema is compatible. Existing installations should keep their data, grant the app the write permissions above and apply **database/update_reference_prices.sql** if still using the original seed prices. Existing passwords and configuration belong only on your machine.

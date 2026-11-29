@@ -1,3 +1,8 @@
 /config/database.local.php
 .env
 *.log
+
+/config/events.local.json
+__pycache__/
+*.pyc
+.venv/
