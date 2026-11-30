@@ -14,14 +14,23 @@ if ($category !== '') {
 $stmt = db()->prepare($sql . ' ORDER BY name');
 $stmt->execute($params);
 $items = $stmt->fetchAll();
+require __DIR__ . '/../includes/drink-photo.php';
 require __DIR__ . '/../includes/header.php';
 ?>
-<h1>Menu</h1>
-<form method="get" class="filters"><label>Drink name <input name="q" value="<?= h($q) ?>"></label>
-<label>Category <select name="category">
-<?php foreach (['' => 'All', 'Coffee' => 'Coffee', 'Tea' => 'Tea'] as $value => $label): ?>
-<option value="<?= h($value) ?>" <?= $category === $value ? 'selected' : '' ?>><?= h($label) ?></option>
-<?php endforeach ?></select></label><button>Search</button></form>
+<form method="get" class="searchbar" role="search">
+<input type="hidden" name="category" value="<?= h($category) ?>">
+<input type="search" name="q" maxlength="160" aria-label="Search drinks" placeholder="Search drinks" value="<?= h($q) ?>"><button>Search</button></form>
+<h1>Café menu</h1>
+<nav class="chips" aria-label="Drink categories">
+<?php foreach ([''=>'All drinks','Coffee'=>'Coffee','Tea'=>'Tea'] as $value=>$label): ?>
+<a <?= $value === $category ? 'aria-current="true"' : '' ?> href="menu.php?<?= h(http_build_query(['category'=>$value,'q'=>$q])) ?>"><?= $label ?></a>
+<?php endforeach ?></nav>
 <?php if (!$items): ?><p>No drinks match. <a href="menu.php">Clear filters</a></p><?php endif ?>
-<div class="grid"><?php foreach ($items as $item): ?><article><h2><a href="drink.php?id=<?= (int)$item['id'] ?>"><?= h($item['name']) ?></a></h2><p><?= h($item['description']) ?></p><p>From <?= (int)$item['base_price_kgs'] ?> KGS</p></article><?php endforeach ?></div>
+<div class="products"><?php foreach ($items as $item): $photo = drink_photo($item['name']); ?>
+<article class="card product">
+<?php if ($photo): ?><a tabindex="-1" aria-hidden="true" href="drink.php?id=<?= (int)$item['id'] ?>"><img src="<?= h($photo) ?>" alt=""></a><?php endif ?>
+<div class="card-body"><div class="product-title"><h2><a href="drink.php?id=<?= (int)$item['id'] ?>"><?= h($item['name']) ?></a></h2><strong><?= (int)$item['base_price_kgs'] ?> KGS</strong></div>
+<p><?= h($item['description']) ?></p>
+<a class="button" href="drink.php?id=<?= (int)$item['id'] ?>">Customize drink →</a></div></article>
+<?php endforeach ?></div>
 <?php require __DIR__ . '/../includes/footer.php'; ?>
