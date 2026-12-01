@@ -4,10 +4,15 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') { header('Allow: POST'); fail(405,'Us
 $item = drink($_POST['id'] ?? null);
 try { $price = quote((int)$item['base_price_kgs'],$_POST); }
 catch (InvalidArgumentException $e) { fail(422,$e->getMessage()); }
+$pickup = $_POST['pickup_at'] ?? '';
+$slots = pickup_slots();
+if (!is_string($pickup) || ($pickup !== '' && !isset($slots[$pickup]))) {
+    fail(422, 'Choose a future pickup time from the drink menu.');
+}
 if (isset($_SESSION['uid'])) {
     verify_post();
     $_SESSION['draft'] = ['key'=>bin2hex(random_bytes(32)), 'id'=>$item['id'], 'base'=>(int)$item['base_price_kgs'],
-        'size'=>field('size'),'milk'=>field('milk'),'syrup'=>field('syrup'),'quantity'=>$price['quantity']];
+        'pickup_at'=>$pickup, 'size'=>field('size'),'milk'=>field('milk'),'syrup'=>field('syrup'),'quantity'=>$price['quantity']] + $price['choices'];
 }
 require __DIR__ . '/../includes/drink-photo.php';
 $photo = drink_photo($item['name']);
@@ -18,6 +23,8 @@ require __DIR__ . '/../includes/header.php';
 <?php if ($photo): ?><img src="<?= h($photo) ?>" alt="<?= h($item['name']) ?>"><?php endif ?>
 <article><h2>Order summary</h2><h3><?= h($item['name']) ?></h3>
 <p><?= h(field('size')) ?> · <?= h(field('milk')) ?> milk · <?= h(field('syrup')) ?> syrup</p>
+<p><?= h(implode(' · ', $price['choices'])) ?></p>
+<p>Pickup: <?= h($slots[$pickup] ?? 'As soon as ready') ?> (Naryn)</p>
 <p><?= $price['quantity'] ?> × <?= $price['unit'] ?> KGS</p><strong>Total: <?= $price['total'] ?> KGS</strong>
 <?php if (isset($_SESSION['uid'])): ?><form action="place-order.php" method="post"><?= token_field() ?>
 <input type="hidden" name="key" value="<?= $_SESSION['draft']['key'] ?>"><button>Confirm pickup order</button></form>

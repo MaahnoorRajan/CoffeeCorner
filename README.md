@@ -39,6 +39,14 @@ If the PHP or Django service uses a different address, set CAFE_PHP_HOME for Dja
 ## Upgrading the first milestone
 The core schema is compatible. Existing installations should keep their data, grant the app the write permissions above and apply **database/update_reference_prices.sql** if still using the original seed prices. Existing passwords and configuration belong only on your machine.
 
+## Advance pickup
+
+Existing databases need database/add_pickup_time.sql applied once. Customers can request pickup as soon as ready or choose a future half-hour slot today or tomorrow, from 09:00 through 17:00 Naryn time. Staff see the requested time in the pickup queue.
+
+## Expanded café menu
+
+For installations created before the expanded menu, run database/expand_menu.sql once as the database administrator. Fresh installations use database/schema.sql. Additional drink and topping prices are demo prices in KGS. Sugar controls added teaspoons; syrups and toppings may already be sweetened.
+
 ## Prices and booking rules
 [Kulikov’s café menu](https://menu-coffee.kulikov.com/sydykova/products) is the reference for cappuccino from 190 KGS and latte from 230 KGS. Size, milk and syrup adjustments are project examples. Two medium oat cappuccinos with vanilla cost **2 × (190 + 20 + 25 + 10) = 490 KGS**. Orders are paid at pickup. Each table booking lasts one hour; choose a start time from 09:00 through 17:00 in Naryn.
 

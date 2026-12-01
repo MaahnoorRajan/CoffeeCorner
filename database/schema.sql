@@ -28,6 +28,8 @@ CREATE TABLE orders (
     unit_price_kgs INT UNSIGNED NOT NULL,
     total_kgs INT UNSIGNED NOT NULL,
     status ENUM('placed','preparing','ready','collected','cancelled') NOT NULL DEFAULT 'placed',
+    pickup_at DATETIME NULL,
+    preparation VARCHAR(200) NULL,
     request_key CHAR(64) NOT NULL UNIQUE,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id),
@@ -57,5 +59,16 @@ INSERT INTO menu_items (name, category, description, base_price_kgs, available) 
 ('Latte','Coffee','Espresso with a generous pour of milk.',230,1),
 ('Masala Chai','Tea','Spiced black tea brewed with milk.',100,1),
 ('Mocha','Coffee','Espresso and chocolate.',165,0);
+
+INSERT IGNORE INTO menu_items (name,category,description,base_price_kgs,available) VALUES
+('Americano','Coffee','Espresso lengthened with water.',150,1),
+('Flat White','Coffee','Double espresso with silky microfoam.',210,1),
+('Espresso','Coffee','A short concentrated espresso.',120,1),
+('Cortado','Coffee','Equal parts espresso and steamed milk.',180,1),
+('Caramel Macchiato','Coffee','Layered milk and espresso with caramel.',250,1),
+('Matcha Latte','Tea','Whisked matcha with milk.',240,1),
+('Earl Grey','Tea','Black tea scented with bergamot.',110,1),
+('Mint Tea','Tea','A refreshing mint infusion.',100,1),
+('Ginger Lemon Tea','Tea','A warming ginger and lemon infusion.',130,1);
 
 INSERT INTO cafe_tables (label, seats) VALUES ('Window',2),('Corner',4),('Shared',6);

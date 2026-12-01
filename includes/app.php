@@ -54,13 +54,37 @@ const OPTIONS = [
     'syrup' => ['none' => 0, 'vanilla' => 10, 'caramel' => 10],
 ];
 
+const PREPARATION = [
+    'temperature' => ['hot' => 0, 'iced' => 0],
+    'sugar' => ['no added sugar' => 0, '1 teaspoon' => 0, '2 teaspoons' => 0],
+    'espresso' => ['no extra shot' => 0, 'one extra shot' => 35, 'two extra shots' => 70],
+    'topping' => ['no topping' => 0, 'whipped cream' => 25, 'cinnamon' => 5, 'chocolate drizzle' => 15],
+];
+
+function pickup_slots(): array {
+    $now = new DateTimeImmutable();
+    $slots = [];
+    foreach (['today', 'tomorrow'] as $day) {
+        $first = new DateTimeImmutable("$day 09:00");
+        $last = $first->setTime(17, 0);
+        for ($slot = $first; $slot <= $last; $slot = $slot->modify('+30 minutes')) {
+            if ($slot > $now) {
+                $slots[$slot->format('Y-m-d H:i:s')] = $slot->format('D, j M · H:i');
+            }
+        }
+    }
+    return $slots;
+}
+
 function quote(int $basePrice, array $input): array {
     $unit = $basePrice;
-    foreach (OPTIONS as $field => $prices) {
-        $choice = $input[$field] ?? null;
+    $preparation = [];
+    foreach (OPTIONS + PREPARATION as $field => $prices) {
+        $choice = $input[$field] ?? (isset(PREPARATION[$field]) ? array_key_first($prices) : null);
         if (!is_string($choice) || !array_key_exists($choice, $prices)) {
             throw new InvalidArgumentException("Choose a valid $field.");
         }
+        if (isset(PREPARATION[$field])) $preparation[$field] = $choice;
         $unit += $prices[$choice];
     }
     $quantity = filter_var($input['quantity'] ?? null, FILTER_VALIDATE_INT,
@@ -68,7 +92,7 @@ function quote(int $basePrice, array $input): array {
     if ($quantity === false) {
         throw new InvalidArgumentException('Quantity must be a whole number from 1 to 5.');
     }
-    return ['unit' => $unit, 'quantity' => $quantity, 'total' => $unit * $quantity];
+    return ['choices' => $preparation, 'unit' => $unit, 'quantity' => $quantity, 'total' => $unit * $quantity];
 }
 
 require_once __DIR__ . '/session.php';

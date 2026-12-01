@@ -9,6 +9,10 @@ if (run_query('SELECT id FROM orders WHERE request_key=? AND user_id=?',[$key,$u
 }
 $draft = $_SESSION['draft'] ?? null;
 if (!$draft || !hash_equals($draft['key'],$key)) fail(409,'Preview this drink again before confirming.');
+$pickup = $draft['pickup_at'] ?? '';
+if ($pickup !== '' && !isset(pickup_slots()[$pickup])) {
+    fail(409, 'Your pickup time has passed. Choose another time from the menu.');
+}
 db()->beginTransaction();
 $item = run_query('SELECT * FROM menu_items WHERE id=? FOR UPDATE',[$draft['id']])->fetch();
 if (!$item || !$item['available'] || (int)$item['base_price_kgs'] !== $draft['base']) {
@@ -16,8 +20,8 @@ if (!$item || !$item['available'] || (int)$item['base_price_kgs'] !== $draft['ba
     fail(409,'The menu has changed. Return to Menu for an updated price.');
 }
 $price = quote((int)$item['base_price_kgs'],$draft);
-run_query('INSERT INTO orders(user_id,item_id,item_name_snapshot,size,milk,syrup,quantity,unit_price_kgs,total_kgs,request_key) VALUES(?,?,?,?,?,?,?,?,?,?)',
-    [$uid,$item['id'],$item['name'],$draft['size'],$draft['milk'],$draft['syrup'],$price['quantity'],$price['unit'],$price['total'],$key]);
+run_query('INSERT INTO orders(user_id,item_id,item_name_snapshot,size,milk,syrup,quantity,unit_price_kgs,total_kgs,request_key,preparation,pickup_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',
+    [$uid,$item['id'],$item['name'],$draft['size'],$draft['milk'],$draft['syrup'],$price['quantity'],$price['unit'],$price['total'],$key,implode(' · ', $price['choices']),$pickup === '' ? null : $pickup]);
 db()->commit();
 unset($_SESSION['draft']);
 go('activity.php','Order placed. Pay at the counter when you collect it.');
