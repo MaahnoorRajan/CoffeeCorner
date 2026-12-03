@@ -36,4 +36,4 @@ STATIC_URL = "/static/"
 SESSION_COOKIE_NAME = "coffee_events_session"
 CSRF_COOKIE_NAME = "coffee_events_csrf"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-PHP_HOME = setting("CAFE_PHP_HOME", "http://localhost:8000")
+PHP_HOME = setting("CAFE_PHP_HOME", "http://127.0.0.1:18764")

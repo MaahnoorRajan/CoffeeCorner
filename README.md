@@ -14,7 +14,7 @@ Browse the searchable menu, customise drinks and preview prices in Kyrgyz som. S
    ```
 
    If the account already exists, run the GRANT only and keep its existing password. Copy **config/database.example.php** to **config/database.local.php** and set the corresponding credentials. The override is ignored by Git.
-4. From the repository root run **php -S 127.0.0.1:8000 -t public**. On Windows with XAMPP you can use **C:\\xampp\\php\\php.exe** in place of php. Open http://127.0.0.1:8000. For Apache, set the web document root to public/.
+4. From the repository root run **php -S 127.0.0.1:18764 -t public**. On Windows with XAMPP you can use **C:\\xampp\\php\\php.exe** in place of php. Open http://127.0.0.1:18764. For Apache, set the web document root to public/.
 5. Register customer and staff demo accounts using separate email addresses. From the administrator SQL console, grant the intended staff account its role, then sign in again:
 
    ```sql
@@ -22,7 +22,7 @@ Browse the searchable menu, customise drinks and preview prices in Kyrgyz som. S
    ```
 
 ### Start the Windows demo
-Once the local database is running, open PowerShell in the repository root and run `./scripts/start-local.ps1`. If PHP is outside PATH, pass the executable explicitly (for XAMPP, `./scripts/start-local.ps1 -Php C:\xampp\php\php.exe`). The launcher serves only the public folder on the loopback interface. Open http://127.0.0.1:8000/menu.php. Use Ctrl+C in that terminal to stop the web server.
+Once the local database is running, open PowerShell in the repository root and run `./scripts/start-local.ps1`. If PHP is outside PATH, pass the executable explicitly (for XAMPP, `./scripts/start-local.ps1 -Php C:\xampp\php\php.exe`). The launcher serves only the public folder on the loopback interface. Open http://127.0.0.1:18764/menu.php. Use Ctrl+C in that terminal to stop the web server.
 
 ## Café events with Django
 The **Events** navigation link opens a second local service on port 8002. Visitors can reserve one seat per email for an upcoming published event. Django Admin lets event staff publish workshops and see the guest list. Django event staff use their own login; public RSVPs take a name and email. PHP continues to process drink orders and table bookings in the same MariaDB database.
@@ -30,7 +30,7 @@ The **Events** navigation link opens a second local service on port 8002. Visito
 1. Install Python 3.13. In the repository root on Windows run `py -3.13 -m venv .venv`, then `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`. On Linux use python3 and .venv/bin/python.
 2. For local development, create a dedicated database login for the new module. Set CAFE_DB_USER, CAFE_DB_PASSWORD, CAFE_DB_PORT and CAFE_SECRET_KEY in your shell, or put those keys in a local JSON file. Default port is 3306. Generate a secret with `python -c "import secrets; print(secrets.token_urlsafe(48))"`. Store secrets outside synced folders where possible and point CAFE_EVENTS_CONFIG at the file. The default fallback is the Git-ignored config/events.local.json.
 3. Using a migration account with schema privileges on coffee_corner, run `.\.venv\Scripts\python.exe manage.py migrate`. Django creates events_event, events_rsvp and its own authentication/admin tables. Switch to a runtime login with SELECT, INSERT, UPDATE and DELETE on the events_, django_ and auth_ tables. The existing PHP schema and login remain separate.
-4. Run `.\.venv\Scripts\python.exe manage.py createsuperuser` to create a local event administrator. Start the service with `.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8002 --insecure`. The flag serves the admin static assets for the local demo. Start PHP on port 8000 as described above.
+4. Run `.\.venv\Scripts\python.exe manage.py createsuperuser` to create a local event administrator. Start the service with `.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8002 --insecure`. The flag serves the admin static assets for the local demo. Start PHP on port 18764 as described above.
 5. Open http://localhost:8002/admin/, add an event with a future start time in Naryn, a positive capacity, and Published checked. Visit http://localhost:8002/, open the event and submit an RSVP. Refresh the admin guest list. Repeat with the same email to demonstrate validation.
 6. Run `python manage.py test events` using a development account allowed to create the disposable test database. CI tests Django and PHP against MariaDB.
 
@@ -60,4 +60,8 @@ For installations created before the expanded menu, run database/expand_menu.sql
 | [Course report](docs/report.md) | Architecture, database relationships, HTTP flows and demo script |
 
 ## Tests and screenshots
-GitHub Actions imports the schema into a disposable MariaDB database, checks PHP syntax, starts the app, runs both test suites, then captures representative pages. Open a successful run under **Actions → Backend smoke tests** and download **coffee-corner-screenshots**. For a local read-only smoke check, run **php tests/smoke.php** against the seed data. Run the full workflow suite in CI or against a disposable test installation; it creates accounts and orders and expects the CI database login.
+GitHub Actions imports the schema into a disposable MariaDB database, checks PHP syntax, starts the app, runs both test suites, then captures representative pages. Open a successful run under **Actions → Backend smoke tests** and download **coffee-corner-screenshots**. For a local read-only smoke check, run **php tests/smoke.php http://127.0.0.1:18764** against the seed data. Run the full workflow suite in CI or against a disposable test installation; it creates accounts and orders and expects the CI database login.
+
+Existing installations can import database/add_room_tables.sql to expand the reservation floor plan to nine tables.
+
+Existing installations must import database/add_loyalty.sql once. New orders earn 10/20/25 tokens per small/medium/large cup when collected. Customers redeem blocks of 50 tokens for 50 KGS each. Cancelling a placed order restores its redeemed tokens.

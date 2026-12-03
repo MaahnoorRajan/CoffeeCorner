@@ -28,6 +28,8 @@ CREATE TABLE orders (
     unit_price_kgs INT UNSIGNED NOT NULL,
     total_kgs INT UNSIGNED NOT NULL,
     status ENUM('placed','preparing','ready','collected','cancelled') NOT NULL DEFAULT 'placed',
+    reward_tokens SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+    spent_tokens INT UNSIGNED NOT NULL DEFAULT 0,
     pickup_at DATETIME NULL,
     preparation VARCHAR(200) NULL,
     request_key CHAR(64) NOT NULL UNIQUE,
@@ -72,3 +74,5 @@ INSERT IGNORE INTO menu_items (name,category,description,base_price_kgs,availabl
 ('Ginger Lemon Tea','Tea','A warming ginger and lemon infusion.',130,1);
 
 INSERT INTO cafe_tables (label, seats) VALUES ('Window',2),('Corner',4),('Shared',6);
+
+INSERT IGNORE INTO cafe_tables (label,seats) VALUES ('Fern',2),('Roaster',4),('Atrium',6),('Bistro',2),('Garden',4),('Booth',6);

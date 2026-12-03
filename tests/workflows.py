@@ -61,6 +61,26 @@ for before, after in [('placed','preparing'),('preparing','ready'),('ready','col
     staff.visit('staff.php',{'from':before,'id':order_id})
     a.visit('activity.php',contains=after.capitalize())
 a.visit('activity.php',{'action':'cancel_order','id':order_id},status=409)
+# Two medium cups earned 40 tokens. A scheduled small cup brings the balance to 50.
+drink_form = a.visit('drink.php?id=1')
+slot = re.findall(r'name="pickup_at" value="([^"]+)"', drink_form)[-1]
+small = dict(opts, size='small', quantity='1', pickup_at=slot)
+a.visit('review.php', dict(small, pickup_at='2001-01-01 09:00:00'), status=422)
+def checkout(form, blocks=0):
+    review = a.visit('review.php', form)
+    key = re.search(r'name="key" value="([a-f0-9]+)"', review)[1]
+    return a.visit('place-order.php', {'key':key, 'blocks':str(blocks)})
+
+scheduled = checkout(small)
+assert '40</strong> tokens available' in scheduled
+scheduled_id = re.search(r'<h3>#(\d+) · Cappuccino', scheduled)[1]
+assert '17:00 (Naryn)' in scheduled
+for before in ['placed','preparing','ready']:
+    staff.visit('staff.php', {'from':before,'id':scheduled_id})
+redeemed = checkout(small, 1)
+assert '0</strong> tokens available' in redeemed and '175 KGS (50 KGS loyalty discount)' in redeemed
+redeemed_id = re.search(r'<h3>#(\d+) · Cappuccino', redeemed)[1]
+a.visit('activity.php', {'action':'cancel_order','id':redeemed_id}, contains='50</strong> tokens available')
 key=preview()
 page=a.visit('place-order.php',{'key':key})
 second=re.search(r'<h3>#(\d+) · Cappuccino',page)[1]
@@ -94,7 +114,6 @@ pages = {'staff': preview_page, 'activity': b.visit('activity.php'), 'reserve': 
          'review': b.visit('review.php', opts)}
 capture = Path('/tmp/coffee-corner-pages')
 capture.mkdir(exist_ok=True)
-css = Path('public/style.css').read_text()
 for name, html in pages.items():
-    html = html.replace('<link rel="stylesheet" href="style.css">', '<style>' + css + '</style>')
+    html = html.replace('<head>', '<head><base href="http://127.0.0.1:8001/">')
     (capture / (name + '.html')).write_text(html)

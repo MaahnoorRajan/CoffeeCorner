@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param(
     [string]$Php = 'php',
-    [ValidateRange(1024,65535)][int]$Port = 8000
+    [ValidateRange(1024,65535)][int]$Port = 18764
 )
 $ErrorActionPreference = 'Stop'
 $project = Split-Path $PSScriptRoot -Parent

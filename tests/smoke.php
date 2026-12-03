@@ -17,7 +17,8 @@ function checkPage(string $path, int $status, string $contains, ?array $form = n
 }
 checkPage('index.php', 200, 'Browse drinks');
 checkPage('menu.php?q=Latte', 200, 'Latte</a>');
-checkPage('menu.php?q=Latte&category=Tea', 200, 'No drinks match');
+checkPage('menu.php?q=Latte&category=Tea', 200, 'Matcha Latte');
+checkPage('menu.php?q=Cappuccino&category=Tea', 200, 'No drinks match');
 checkPage('menu.php?q=Mocha', 200, 'No drinks match');
 checkPage('drink.php?id=1', 200, 'Preview price');
 checkPage('drink.php?id=4', 404, 'unavailable');

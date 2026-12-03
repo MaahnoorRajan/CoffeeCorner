@@ -29,13 +29,20 @@ tests/smoke.php checks public navigation, search, unavailable products, server-c
 ## Team presentation
 Each member can present one path end to end: menu management, account and order processing, or table reservations. Use the actual Git history when describing contributions.
 
-## Recorded outcome
-On 25 November 2026 the PHP lint, MariaDB schema import, 10 public HTTP checks, multi-user workflow suite and screenshot capture passed on [GitHub Actions run 45589809921](https://github.com/MaahnoorRajan/CoffeeCorner/actions/runs/45589809921). See the [nine captured screens](screenshots/), including the [mobile menu](screenshots/mobile-menu.png), [confirmation preview](screenshots/review.png), and [staff desk](screenshots/staff.png).
+## Current implementation
 
-### Local demonstration on 28 November 2026
-On the Windows demo machine, PHP 8.4.28 served the OneDrive checkout on loopback port 8000 with MariaDB 13.1.2 on loopback port 3307. All ten public smoke checks passed. A customer registered, signed in and confirmed two medium oat cappuccinos with vanilla for 490 KGS. A separately signed-in staff user advanced the order from placed through preparing to ready. The customer's activity page displayed Ready for that same receipt.
+The catalog contains 12 available drinks. Each order records its preparation choices and requested pickup time. Customers can choose immediate pickup or a remaining half-hour slot today or tomorrow, between 09:00 and 17:00 Bishkek time. Checkout checks availability again before inserting the receipt.
+
+The floor plan displays all nine tables for the selected date and time. Booked tables and seats too small for the party remain visible with an explanation. The database enforces one booking per table and start time.
+
+Collected cups earn 10, 20, or 25 tokens by size. Customers redeem blocks of 50 for 50 KGS at checkout. The balance is calculated from collected and uncancelled orders. Cancellation restores redeemed tokens. The recorded gross amount and redeemed tokens explain the final amount due.
 
 ## Django event registration
-From the PHP menu, Events opens the Django service on port 8002. Django Admin publishes events. A GET request lists future published events, and a POST validates the name, email and CSRF token before saving an RSVP. The foreign key connects each RSVP to one event. A row lock serializes signups and a unique event/email constraint enforces one seat per email. The staff guest list requires a Django staff account. Both frameworks share MariaDB; each owns its tables and uses separate sessions.
 
-Local MariaDB checks on 29 November 2026 passed for successful signup, duplicate email, full events, invalid email, unpublished and past events, missing CSRF token, and anonymous access to admin.
+The PHP Events link opens the Django catalog. Staff publish events using Django Admin. A visitor submits a name and email to reserve one seat. A database row lock protects the final seat and a unique constraint prevents duplicate signups. Both applications use MariaDB with separate accounts and sessions.
+
+## Reproducing the verification
+
+Follow the [installation instructions](../README.md). The Windows PHP service uses port 18764 and Django uses 8002. Continuous integration uses a freshly imported MariaDB database. It exercises HTTP checkout, scheduled pickup, token redemption and refunds, reservations and staff operations, then runs the Django migration and event tests.
+
+For screenshots of the tested revision, open its [GitHub Actions run](https://github.com/MaahnoorRajan/CoffeeCorner/actions/workflows/backend.yml) and download **coffee-corner-screenshots**. The archive includes the homepage, desktop and mobile menus, drink builder, review, reservations, activity, login and staff pages.

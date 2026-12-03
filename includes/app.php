@@ -61,6 +61,15 @@ const PREPARATION = [
     'topping' => ['no topping' => 0, 'whipped cream' => 25, 'cinnamon' => 5, 'chocolate drizzle' => 15],
 ];
 
+const SIZE_TOKENS = ['small'=>10, 'medium'=>20, 'large'=>25];
+const REWARD_BLOCK = 50;
+
+function loyalty_balance(int $uid): int {
+    return (int)run_query("SELECT COALESCE(SUM(
+        CASE WHEN status='collected' THEN reward_tokens ELSE 0 END - spent_tokens
+    ),0) FROM orders WHERE user_id=? AND status <> 'cancelled'", [$uid])->fetchColumn();
+}
+
 function pickup_slots(): array {
     $now = new DateTimeImmutable();
     $slots = [];
