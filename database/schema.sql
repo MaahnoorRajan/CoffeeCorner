@@ -76,3 +76,22 @@ INSERT IGNORE INTO menu_items (name,category,description,base_price_kgs,availabl
 INSERT INTO cafe_tables (label, seats) VALUES ('Window',2),('Corner',4),('Shared',6);
 
 INSERT IGNORE INTO cafe_tables (label,seats) VALUES ('Fern',2),('Roaster',4),('Atrium',6),('Bistro',2),('Garden',4),('Booth',6);
+
+CREATE TABLE IF NOT EXISTS events_event (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(120) NOT NULL,
+    description LONGTEXT NOT NULL,
+    starts_at DATETIME(6) NOT NULL,
+    capacity SMALLINT UNSIGNED NOT NULL,
+    published BOOLEAN NOT NULL DEFAULT FALSE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS events_rsvp (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    event_id BIGINT NOT NULL,
+    name VARCHAR(80) NOT NULL,
+    email VARCHAR(254) NOT NULL,
+    created_at DATETIME(6) NOT NULL,
+    UNIQUE (event_id,email),
+    FOREIGN KEY (event_id) REFERENCES events_event(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

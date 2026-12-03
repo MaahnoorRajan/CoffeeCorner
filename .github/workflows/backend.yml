@@ -33,21 +33,6 @@ jobs:
           curl --retry 10 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:8000/
           php tests/smoke.php
           MYSQL_PWD=ci-test-only python3 tests/workflows.py
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.13'
-      - name: Check Django events against MariaDB
-        env:
-          CAFE_SECRET_KEY: disposable-ci-only
-          CAFE_DB_USER: root
-          CAFE_DB_PASSWORD: ci-root-only
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y default-libmysqlclient-dev pkg-config
-          python -m pip install -r requirements.txt
-          python manage.py makemigrations --check --dry-run
-          python manage.py migrate --noinput
-          python manage.py test events
       - name: Capture demo pages
         run: |
           php -S 127.0.0.1:8001 -t public >/tmp/cafe-capture.log 2>&1 &

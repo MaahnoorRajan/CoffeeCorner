@@ -1,4 +1,0 @@
-{% extends "events/base.html" %}{% block title %}{{ event.title }}{% endblock %}{% block main %}
-<a href="{% url 'events' %}">All events</a><h1>{{ event.title }}</h1><p>{{ event.starts_at|date:"j M Y, H:i" }} · Naryn time</p>{{ event.description|linebreaks }}
-<h2>Reserve a place</h2><p>{{ remaining }} place{{ remaining|pluralize }} available</p>
-{% if remaining or form.errors %}<form method="post">{% csrf_token %}{{ form.as_p }}{% if remaining %}<button>Reserve my place</button>{% endif %}</form>{% else %}<p>This event is full.</p>{% endif %}{% endblock %}

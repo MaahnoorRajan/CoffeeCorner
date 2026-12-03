@@ -37,12 +37,12 @@ The floor plan displays all nine tables for the selected date and time. Booked t
 
 Collected cups earn 10, 20, or 25 tokens by size. Customers redeem blocks of 50 for 50 KGS at checkout. The balance is calculated from collected and uncancelled orders. Cancellation restores redeemed tokens. The recorded gross amount and redeemed tokens explain the final amount due.
 
-## Django event registration
+## Event registration
 
-The PHP Events link opens the Django catalog. Staff publish events using Django Admin. A visitor submits a name and email to reserve one seat. A database row lock protects the final seat and a unique constraint prevents duplicate signups. Both applications use MariaDB with separate accounts and sessions.
+PHP lists future published events, accepts guest registrations and provides an authenticated staff guest list. Each RSVP references an event. A row lock and a unique email/event constraint enforce capacity and one seat per email. Staff use their café login to publish and edit events.
 
 ## Reproducing the verification
 
-Follow the [installation instructions](../README.md). The Windows PHP service uses port 18764 and Django uses 8002. Continuous integration uses a freshly imported MariaDB database. It exercises HTTP checkout, scheduled pickup, token redemption and refunds, reservations and staff operations, then runs the Django migration and event tests.
+Follow the [installation instructions](../README.md). The Windows PHP service uses port 18764. Continuous integration uses a freshly imported MariaDB database. It exercises HTTP checkout, scheduled pickup, token redemption and refunds, reservations and staff operations, including event publishing and signup.
 
 For screenshots of the tested revision, open its [GitHub Actions run](https://github.com/MaahnoorRajan/CoffeeCorner/actions/workflows/backend.yml) and download **coffee-corner-screenshots**. The archive includes the homepage, desktop and mobile menus, drink builder, review, reservations, activity, login and staff pages.

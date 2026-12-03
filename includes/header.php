@@ -1,7 +1,7 @@
 <?php
 $page = basename($_SERVER['SCRIPT_NAME'] ?? '');
 $isShop = in_array($page, ['menu.php','drink.php','review.php','activity.php','place-order.php'], true);
-$eventsUrl = getenv('CAFE_EVENTS_URL') ?: 'http://localhost:8002/';
+$eventsUrl = 'events.php';
 $links = ['index.php'=>'Home', 'menu.php'=>'Menu', 'reserve.php'=>'Reserve a table', $eventsUrl=>'Events'];
 if (isset($_SESSION['uid'])) {
     $links['activity.php'] = 'My activity';

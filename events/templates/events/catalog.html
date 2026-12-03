@@ -1,2 +1,0 @@
-{% extends "events/base.html" %}{% block main %}<h1>Café events</h1><div class="grid">
-{% for event in events %}<article><h2><a href="{% url 'event' event.pk %}">{{ event.title }}</a></h2><p>{{ event.starts_at|date:"j M Y, H:i" }} · Naryn time</p><p>{{ event.description|truncatewords:25 }}</p></article>{% empty %}<p>No upcoming events are listed yet.</p>{% endfor %}</div>{% endblock %}
