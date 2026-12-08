@@ -16,6 +16,8 @@ function checkPage(string $path, int $status, string $contains, ?array $form = n
     echo "PASS $path ($status)\n";
 }
 checkPage('index.php', 200, 'Browse drinks');
+checkPage('menu.php', 200, '<title>Menu | Coffee Corner</title>');
+checkPage('login.php', 200, '<title>Sign in | Coffee Corner</title>');
 checkPage('menu.php?q=Latte', 200, 'Latte</a>');
 checkPage('menu.php?q=Latte&category=Tea', 200, 'Matcha Latte');
 checkPage('menu.php?q=Cappuccino&category=Tea', 200, 'No drinks match');

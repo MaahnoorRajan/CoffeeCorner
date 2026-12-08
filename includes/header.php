@@ -3,6 +3,16 @@ $page = basename($_SERVER['SCRIPT_NAME'] ?? '');
 $isShop = in_array($page, ['menu.php','drink.php','review.php','activity.php','place-order.php'], true);
 $eventsUrl = 'events.php';
 $links = ['index.php'=>'Home', 'menu.php'=>'Menu', 'reserve.php'=>'Reserve a table', $eventsUrl=>'Events'];
+$titles = $links + [
+    'activity.php' => 'My activity',
+    'drink.php' => 'Customize drink',
+    'login.php' => 'Sign in',
+    'manage-events.php' => 'Manage café events',
+    'manage-menu.php' => 'Manage menu',
+    'register.php' => 'Create an account',
+    'review.php' => 'Review your drink',
+    'staff.php' => 'Staff desk',
+];
 if (isset($_SESSION['uid'])) {
     $links['activity.php'] = 'My activity';
     if ($_SESSION['role'] === 'staff') $links['staff.php'] = 'Staff desk';
@@ -10,12 +20,13 @@ if (isset($_SESSION['uid'])) {
 ?>
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coffee Corner</title><link rel="stylesheet" href="card.css"><link rel="stylesheet" href="style.css"></head>
+<title><?= isset($titles[$page]) ? h($titles[$page]) . ' | ' : '' ?>Coffee Corner</title><link rel="stylesheet" href="card.css"><link rel="stylesheet" href="style.css"></head>
 <body class="<?= $isShop ? 'shop' : ($page === 'index.php' ? 'home' : 'interior') ?>">
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <header><nav aria-label="Main navigation"><a class="brand" href="index.php">Coffee Corner<span>.</span></a>
 <?php foreach ($links as $href => $label): ?>
 <a href="<?= h($href) ?>" <?= $href === $page ? 'aria-current="page"' : '' ?>><?= h($label) ?></a>
 <?php endforeach ?>
 <?php if (isset($_SESSION['uid'])): ?><form action="logout.php" method="post"><?= token_field() ?><button class="quiet">Sign out</button></form>
-<?php else: ?><a class="quiet" href="login.php">Sign in</a><?php endif ?></nav></header><main>
+<?php else: ?><a class="quiet" href="login.php">Sign in</a><?php endif ?></nav></header><main id="main-content" tabindex="-1">
 <?php if (!empty($_SESSION['notice'])): ?><p class="notice" role="status"><?= h($_SESSION['notice']) ?></p><?php unset($_SESSION['notice']); endif ?>
