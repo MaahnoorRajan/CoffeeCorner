@@ -59,3 +59,7 @@ GitHub Actions imports the schema into a disposable MariaDB database, checks PHP
 Existing installations can import database/add_room_tables.sql to expand the reservation floor plan to nine tables.
 
 Existing installations must import database/add_loyalty.sql once. New orders earn 10/20/25 tokens per small/medium/large cup when collected. Customers redeem blocks of 50 tokens for 50 KGS each. Cancelling a placed order restores its redeemed tokens.
+
+## Development team
+
+Maahnoor Rajan (`MaahnoorRajan`), Ahmad Karim (`meahmadkarim`) and Zulfiqar Ali (`zulfiqaralixoono-png`) develop Coffee Corner together. Open pull requests against the [central repository](https://github.com/MaahnoorRajan/CoffeeCorner). See the [contributing guide](CONTRIBUTING.md) for branch setup, reviews and fork synchronization.

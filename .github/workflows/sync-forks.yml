@@ -1,0 +1,47 @@
+name: Sync fork main
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: sync-fork-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.event.repository.fork && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      UPSTREAM: MaahnoorRajan/CoffeeCorner
+    steps:
+      - name: Fast-forward this fork to the upstream main commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          parent=$(gh api "repos/$GITHUB_REPOSITORY" --jq '.parent.full_name')
+          if [[ "$parent" != "$UPSTREAM" ]]; then
+            echo "::error::Expected $UPSTREAM as the direct parent. Found $parent."
+            exit 1
+          fi
+          git init --bare --quiet .
+          git fetch --quiet --no-tags "https://github.com/$UPSTREAM.git" refs/heads/main:refs/heads/source
+          git fetch --quiet --no-tags "https://github.com/$GITHUB_REPOSITORY.git" refs/heads/main:refs/heads/destination
+          source=$(git rev-parse source)
+          destination=$(git rev-parse destination)
+          if [[ "$destination" == "$source" ]]; then
+            echo "Both main branches point to $source."
+            exit 0
+          fi
+          if ! git merge-base --is-ancestor "$destination" "$source"; then
+            echo "::error::Fork main has commits outside upstream main. Preserve them on a feature branch and review them before syncing."
+            exit 1
+          fi
+          gh auth setup-git
+          git push "https://github.com/$GITHUB_REPOSITORY.git" "$source:refs/heads/main"
+          echo "Advanced fork main from $destination to $source."
