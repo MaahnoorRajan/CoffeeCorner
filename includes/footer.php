@@ -4,4 +4,6 @@
 <div><a class="footer-brand" href="index.php">Coffee Corner.</a><p>Naryn, Kyrgyzstan</p></div>
 <nav aria-label="Footer navigation"><a href="menu.php">Drink menu</a><a href="reserve.php">Reserve a table</a><a href="events.php">Café events</a></nav>
 <small>© <?= date('Y') ?> Coffee Corner</small>
-</div></footer></body></html>
+</div></footer>
+<script defer src="scroll-reveal.js"></script>
+</body></html>
