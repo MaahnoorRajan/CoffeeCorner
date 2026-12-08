@@ -21,11 +21,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 require __DIR__ . '/../includes/header.php';
 ?>
-<h1>Create an account</h1><p>Keep your pickup orders and table reservations together.</p>
+<section class="account-panel" aria-labelledby="account-heading">
+<h1 id="account-heading">Create an account</h1><p>Keep your pickup orders and table reservations together.</p>
 <?php if ($error): ?><p role="alert"><?= h($error) ?></p><?php endif ?>
 <form method="post"><?= token_field() ?>
 <label>Name<input name="name" required maxlength="80" autocomplete="name" value="<?= h(field('name')) ?>"></label>
 <label>Email<input name="email" type="email" required autocomplete="email" value="<?= h(field('email')) ?>"></label>
 <label>Password<input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
 <button>Create account</button></form><p>Already registered? <a href="login.php">Sign in</a></p>
+</section>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

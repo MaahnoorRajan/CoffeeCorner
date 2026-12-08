@@ -13,8 +13,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 require __DIR__ . '/../includes/header.php';
 ?>
-<h1>Sign in</h1><?php if ($error): ?><p role="alert"><?= h($error) ?></p><?php endif ?>
+<section class="account-panel" aria-labelledby="account-heading">
+<h1 id="account-heading">Sign in</h1><?php if ($error): ?><p role="alert"><?= h($error) ?></p><?php endif ?>
 <form method="post"><?= token_field() ?><label>Email<input name="email" type="email" required autocomplete="email"></label>
 <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
 <button>Sign in</button></form><p>New here? <a href="register.php">Create an account</a></p>
+</section>
 <?php require __DIR__ . '/../includes/footer.php'; ?>
