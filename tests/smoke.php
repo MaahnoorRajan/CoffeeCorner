@@ -22,6 +22,9 @@ checkPage('menu.php?q=Latte', 200, 'Latte</a>');
 checkPage('menu.php?q=Latte&category=Tea', 200, 'Matcha Latte');
 checkPage('menu.php?q=Cappuccino&category=Tea', 200, 'No drinks match');
 checkPage('menu.php?q=Mocha', 200, 'No drinks match');
+checkPage('menu.php?q='.str_repeat('a', 161), 400, 'Check your search term');
+checkPage('menu.php?category=Unavailable', 400, 'Check your search term');
+checkPage('events.php?id=0', 404, 'Event unavailable');
 checkPage('drink.php?id=1', 200, 'Preview price');
 checkPage('drink.php?id=4', 404, 'unavailable');
 checkPage('review.php', 405, 'Use the drink form');
@@ -29,3 +32,7 @@ $order = ['id'=>'1', 'quantity'=>'2', 'size'=>'medium', 'milk'=>'oat', 'syrup'=>
 checkPage('review.php', 200, 'Total: 490 KGS', $order);
 checkPage('review.php', 422, 'whole number', array_replace($order,['quantity'=>'6']));
 checkPage('review.php', 422, 'valid milk', array_replace($order,['milk'=>'unknown']));
+checkPage('review.php', 200, 'Total: 680 KGS', array_replace($order,[
+    'temperature'=>'iced', 'sugar'=>'2 teaspoons', 'espresso'=>'two extra shots', 'topping'=>'cinnamon',
+    'size'=>'large', 'quantity'=>'2'
+]));

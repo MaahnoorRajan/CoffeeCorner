@@ -66,8 +66,8 @@ const REWARD_BLOCK = 50;
 
 function loyalty_balance(int $uid): int {
     return (int)run_query("SELECT COALESCE(SUM(
-        CASE WHEN status='collected' THEN reward_tokens ELSE 0 END - spent_tokens
-    ),0) FROM orders WHERE user_id=? AND status <> 'cancelled'", [$uid])->fetchColumn();
+        CASE WHEN status='collected' THEN reward_tokens ELSE 0 END
+    ) - SUM(spent_tokens),0) FROM orders WHERE user_id=? AND status <> 'cancelled'", [$uid])->fetchColumn();
 }
 
 function pickup_slots(): array {

@@ -82,6 +82,7 @@ main:has(> .account-panel) {
   background: linear-gradient(#26190e66, #23150deb), url("images/cafe-floor.jpg") center / cover;
 }
 .account-panel {
+  min-width: 0;
   width: min(100%, 29rem);
   padding: clamp(1.5rem, 4vw, 3rem);
   border-top: 4px solid #ad704c;
@@ -344,6 +345,13 @@ html { scroll-padding-top: 6rem; }
 .site-footer nav { display:flex; flex-wrap:wrap; gap:.6rem 1.5rem; }
 .site-footer small { grid-column:1/-1; border-top:1px solid #785b50; padding-top:.9rem; color:#e6cebb; }
 @media(max-width:700px){
-  html { scroll-padding-top: 10rem; }
+  body > header { position: static; }
+  html { scroll-padding-top: 1rem; }
+  header nav a:not(.brand) { min-height: 44px; display: inline-flex; align-items: center; }
   .footer-inner { grid-template-columns:1fr; }
+}
+@media(max-width:600px){
+  .reservation-map .cafe-room { min-width: 0; aspect-ratio: auto; padding: 1rem .5rem; }
+  .room-tables { position: static; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.4rem .5rem; }
+  .room-entry { position: static; display: table; margin: 1rem auto 0; transform: none; }
 }

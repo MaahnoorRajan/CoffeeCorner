@@ -26,8 +26,9 @@ require __DIR__ . '/../includes/header.php';
 <?php if ($error): ?><p role="alert"><?= h($error) ?></p><?php endif ?>
 <form method="post"><?= token_field() ?>
 <label>Name<input name="name" required maxlength="80" autocomplete="name" value="<?= h(field('name')) ?>"></label>
-<label>Email<input name="email" type="email" required autocomplete="email" value="<?= h(field('email')) ?>"></label>
-<label>Password<input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+<label>Email<input name="email" type="email" required maxlength="254" autocomplete="email" value="<?= h(field('email')) ?>"></label>
+<label>Password<input name="password" type="password" required autocomplete="new-password" aria-describedby="password-help"></label>
+<small id="password-help">Use 8–72 bytes. Accented letters and emoji can take more than one byte each.</small>
 <button>Create account</button></form><p>Already registered? <a href="login.php">Sign in</a></p>
 </section>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

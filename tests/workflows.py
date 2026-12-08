@@ -1,4 +1,5 @@
 """HTTP acceptance tests against a disposable, freshly seeded MariaDB database."""
+import os
 import re
 import subprocess
 import urllib.error
@@ -8,10 +9,11 @@ from datetime import date, timedelta
 from http.cookiejar import CookieJar
 from uuid import uuid4
 
-BASE = 'http://127.0.0.1:8000/'
+BASE = os.environ.get('COFFEE_TEST_URL', 'http://127.0.0.1:8000').rstrip('/') + '/'
 class Browser:
     def __init__(self):
-        self.client = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()))
+        self.cookies = CookieJar()
+        self.client = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(self.cookies))
         self.csrf = ''
 
     def visit(self, path, form=None, status=200, contains=None):
@@ -21,9 +23,10 @@ class Browser:
         except urllib.error.HTTPError as error:
             response = error
         body = response.read().decode()
-        assert response.status == status, (path, response.status, body[-1500:])
+        self.path = urllib.parse.urlsplit(response.url).path
+        assert response.status == status, (path, response.status, status)
         if contains:
-            assert contains in body, (path, contains, body[-1500:])
+            assert contains in body, (path, contains)
         token = re.search(r'name="csrf" value="([a-f0-9]+)"', body)
         if token:
             self.csrf = token[1]
@@ -34,11 +37,20 @@ def account(role):
     email = role + uuid4().hex[:10] + '@example.test'
     creds = {'email':email, 'password':'Test-only-Cafe-2026'}
     b.visit('register.php')
+    b.visit('register.php', {**creds, 'name': role, 'email': 'invalid'}, contains='valid email')
+    b.visit('register.php', {**creds, 'name': role, 'password': 'short'}, contains='8–72 bytes')
     b.visit('register.php', {**creds, 'name':role}, contains='Account created')
+    b.visit('register.php', {**creds, 'name':role}, contains='already registered')
+    for invalid in [{}, {**creds, 'email':'missing@example.test'}, {**creds, 'password':'incorrect'}]:
+        b.visit('login.php', invalid, contains='Email or password is incorrect')
+    old_session = next(c.value for c in b.cookies if c.name == 'PHPSESSID')
     if role == 'staff':
-        subprocess.run(['mysql','-h','127.0.0.1','-u','coffee_app','coffee_corner','-e',
+        subprocess.run(['mysql','-h','127.0.0.1','-P',os.environ.get('COFFEE_TEST_DB_PORT','3306'),
+                        '-u','coffee_app',os.environ.get('COFFEE_TEST_DB_NAME','coffee_corner'),'-e',
                         f"UPDATE users SET role='staff' WHERE email='{email}'"],check=True)
     b.visit('login.php', creds)
+    assert b.path == ('/staff.php' if role == 'staff' else '/activity.php')
+    assert next(c.value for c in b.cookies if c.name == 'PHPSESSID') != old_session
     return b
 
 a, b, staff = (account(r) for r in ['Alice','Bob','staff'])
@@ -101,6 +113,8 @@ item_id=re.search(r'QA test tea</h3>.*?href="\?edit=(\d+)"',page,re.S)[1]
 staff.visit('manage-menu.php',{**item,'action':'update','id':item_id,'price':'95'})
 a.visit('menu.php?q=QA',contains='95 KGS')
 staff.visit('manage-menu.php',{'action':'delete','id':item_id})
+staff.visit('manage-menu.php',{'action':'delete','id':item_id},status=404)
+staff.visit('manage-menu.php',{**item,'action':'update','id':item_id},status=404)
 a.visit('menu.php?q=QA',contains='No drinks match')
 staff.visit('manage-menu.php',{'action':'delete','id':'1'},status=409)
 a.visit('manage-events.php', status=403)
@@ -120,7 +134,8 @@ del form['published']
 staff.visit('manage-events.php', dict(form,id=eid))
 guest.visit(event_path,status=404)
 a.visit('logout.php',{})
-a.visit('activity.php',contains='<h1>Sign in</h1>')
+a.visit('activity.php',contains='autocomplete="current-password"')
+assert a.path == '/login.php'
 print('PASS: registration, sessions, CSRF, ownership, receipt, replay, cancellation, queue, booking collision, capacity, menu CRUD and logout')
 # Save freshly rendered pages from authenticated sessions for headless captures.
 from pathlib import Path
@@ -128,8 +143,9 @@ preview_page = staff.visit('staff.php')
 b.visit('drink.php?id=1')
 pages = {'staff': preview_page, 'activity': b.visit('activity.php'), 'reserve': b.visit('reserve.php'),
          'review': b.visit('review.php', opts)}
-capture = Path('/tmp/coffee-corner-pages')
+from tempfile import gettempdir
+capture = Path(gettempdir()) / 'coffee-corner-pages'
 capture.mkdir(exist_ok=True)
 for name, html in pages.items():
     html = html.replace('<head>', '<head><base href="http://127.0.0.1:8001/">')
-    (capture / (name + '.html')).write_text(html)
+    (capture / (name + '.html')).write_text(html, encoding='utf-8')

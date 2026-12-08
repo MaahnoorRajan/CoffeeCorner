@@ -8,7 +8,7 @@
     <button hidden type="button" class="flip-toggle" aria-label="Drink details for <?= h($item['name']) ?>, from <?= (int)$item['base_price_kgs'] ?> KGS" aria-controls="details-<?= $id ?>" aria-expanded="false"></button>
     <div class="drink-faces">
         <div class="drink-front" aria-hidden="true">
-            <?php if ($photo): ?><img src="<?= h($photo) ?>" alt=""><?php endif ?>
+            <?php if ($photo): ?><img src="<?= h($photo) ?>" loading="lazy" alt=""><?php endif ?>
             <div class="drink-caption">
                 <span><?= h($item['name']) ?></span>
                 <small>From <?= (int)$item['base_price_kgs'] ?> KGS</small>

@@ -5,16 +5,22 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
     verify_post();
     $id=field('id');
     $action=field('action');
+    if (in_array($action, ['delete','update'], true) && (!ctype_digit($id) || (int)$id < 1)) {
+        fail(422,'Choose a valid drink.');
+    }
     try {
         if ($action==='delete') {
-            run_query('DELETE FROM menu_items WHERE id=?',[$id]);
+            if (!run_query('DELETE FROM menu_items WHERE id=?',[$id])->rowCount()) fail(404,'Drink not found.');
         } else {
             $name=field('name'); $desc=field('description'); $cat=field('category');
             $price=filter_var(field('price'),FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>65535]]);
             if (!$price || $name==='' || strlen($name)>80 || $desc==='' || strlen($desc)>255 || !in_array($cat,['Coffee','Tea'],true)) fail(422,'Check the name, description, category and whole-som price.');
             $values=[$name,$desc,$cat,$price,isset($_POST['available'])?1:0];
             if ($action==='create') run_query('INSERT INTO menu_items(name,description,category,base_price_kgs,available) VALUES(?,?,?,?,?)',$values);
-            elseif ($action==='update') run_query('UPDATE menu_items SET name=?,description=?,category=?,base_price_kgs=?,available=? WHERE id=?',[...$values,$id]);
+            elseif ($action==='update') {
+                $updated = run_query('UPDATE menu_items SET name=?,description=?,category=?,base_price_kgs=?,available=? WHERE id=?',[...$values,$id]);
+                if (!$updated->rowCount() && !run_query('SELECT id FROM menu_items WHERE id=?',[$id])->fetchColumn()) fail(404,'Drink not found.');
+            }
             else fail(422,'Unknown menu action.');
         }
     } catch (PDOException $e) {
