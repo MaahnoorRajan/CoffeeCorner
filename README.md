@@ -1,61 +1,72 @@
 # Coffee Corner
-Café ordering, table reservations and events · Web and Internet Technologies · UCA Naryn
 
-Browse the searchable menu, customise drinks and preview prices in Kyrgyz som. Sign in to place a pickup order, view its status, reserve a table or cancel an eligible order or booking. The staff desk manages the preparation queue, daily bookings and café menu.
+![PHP 8.1+](https://img.shields.io/badge/PHP-8.1%2B-555b84) ![Database](https://img.shields.io/badge/SQL-MySQL%20%7C%20MariaDB-36667c) ![Frontend](https://img.shields.io/badge/Frontend-HTML%20%C2%B7%20CSS%20%C2%B7%20JavaScript-765040)
+
+Coffee Corner is a university café project in Naryn, Kyrgyzstan. Customers can price a drink before signing in, place an order for pickup, or choose a table for an hour. Staff use the same site to manage orders, bookings, drinks and events. Prices are in Kyrgyz som (KGS), pickup and reservation times use the Bishkek time zone, and payment is due at pickup.
+
+![Coffee Corner menu with a latte banner, drink filters and photographic drink cards](docs/screenshots/menu.png)
+
+## Using the café
+
+- **Browse the menu.** Search by drink name or choose Coffee or Tea. Flip a card with a mouse, touch or keyboard to see its description and customize it. The steam animation has a pause button and a still-image fallback for reduced motion.
+- **Order a drink.** Choose size, milk, syrup, temperature, sugar, espresso and topping. Review a server-calculated total for one to five cups. Signed-in customers can confirm an immediate or scheduled pickup, follow its status and cancel a placed order.
+- **Earn rewards.** Collected cups earn 10, 20 or 25 tokens by size. Redeem tokens in blocks of 50 for a 50 KGS discount. Cancelling an eligible order restores the redeemed tokens.
+- **Reserve or attend.** Signed-in customers can book a table for one to six people, on the hour from 09:00 through 17:00. Visitors can reserve an event seat by name and email while capacity remains.
+- **Run the café.** Staff advance the pickup queue, check bookings by day, manage the drink catalogue, publish events and view guest lists.
+
+The hosted [visual preview](https://coffeecorner-kg.vercel.app/) demonstrates the interface. Use the PHP application below for accounts, orders and reservations.
 
 ## Run locally
-1. Install PHP 8.1+ with PDO MySQL and MySQL 8.0.16+ or MariaDB 10.4+. XAMPP is suitable. Start the database service.
-2. Create an empty database named **coffee_corner** with utf8mb4_unicode_ci collation. Import **database/schema.sql** once using your database administration account. It creates the application tables and sample menu items and tables.
-3. Give a local application account permission to read and write application records. For example, in the database administration console, replace the password below with a local password:
+
+Install Git, PHP 8.1 or later with PDO MySQL, and MySQL 8.0.16+ or MariaDB 10.4+. PHP needs a writable session directory. The application uses native HTML forms, CSS, JavaScript and SQL. There is no package-install or frontend build step.
+
+1. Clone the team repository and enter its directory.
+
+   ```sh
+   git clone https://github.com/MaahnoorRajan/CoffeeCorner.git
+   cd CoffeeCorner
+   ```
+
+2. From the project root, open a MySQL client as a database administrator. Create an empty database and import the schema once. It includes sample drinks and café tables.
 
    ```sql
-   CREATE USER 'coffee_app'@'localhost' IDENTIFIED BY 'replace-with-your-local-password';
+   CREATE DATABASE coffee_corner CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   USE coffee_corner;
+   SOURCE database/schema.sql;
+   CREATE USER 'coffee_app'@'localhost' IDENTIFIED BY '<choose-a-local-password>';
    GRANT SELECT, INSERT, UPDATE, DELETE ON coffee_corner.* TO 'coffee_app'@'localhost';
    ```
 
-   If the account already exists, run the GRANT only and keep its existing password. Copy **config/database.example.php** to **config/database.local.php** and set the corresponding credentials. The override is ignored by Git.
-4. From the repository root run **php -S 127.0.0.1:18764 -t public**. On Windows with XAMPP you can use **C:\\xampp\\php\\php.exe** in place of php. Open http://127.0.0.1:18764. For Apache, set the web document root to public/.
-5. Register customer and staff demo accounts using separate email addresses. From the administrator SQL console, grant the intended staff account its role, then sign in again:
+3. Copy `config/database.example.php` to `config/database.local.php`. Set the password to the one chosen above and adjust the PDO DSN if the database uses a different host or port. Git ignores the local file.
+4. Start the development server from the repository root.
 
-   ```sql
-   UPDATE users SET role='staff' WHERE email='your-staff-account@example.com';
+   ```sh
+   php -S 127.0.0.1:18764 -t public
    ```
 
-### Start the Windows demo
-Once the local database is running, open PowerShell in the repository root and run `./scripts/start-local.ps1`. If PHP is outside PATH, pass the executable explicitly (for XAMPP, `./scripts/start-local.ps1 -Php C:\xampp\php\php.exe`). The launcher serves only the public folder on the loopback interface. Open http://127.0.0.1:18764/menu.php. Use Ctrl+C in that terminal to stop the web server.
+   Open [Coffee Corner on localhost](http://127.0.0.1:18764/). On Windows, `./scripts/start-local.ps1` also starts the server and accepts a PHP executable via `-Php`. For Apache, set the document root to `public/` so configuration and SQL files stay outside the web root.
+5. Select **Sign in → Create an account**. To try staff features, register a separate test account, then promote that account in the local database and sign in again.
 
-## Café events
+   ```sql
+   UPDATE users SET role = 'staff' WHERE email = '<your-local-staff-email>';
+   ```
 
-Open Events in the café navigation. Staff use their existing PHP staff account and select Staff desk → Manage events to create, edit or publish an event and view its guest list. Visitors can reserve one seat per email. Times are entered and displayed in Naryn time and stored in UTC.
+Existing installations can apply the relevant SQL updates in `database/` for pickup times, room tables, events, loyalty and the expanded catalogue. A fresh schema already includes them. The optional CLI script `php database/seed-customers.php` creates fictional local customers and prints their generated credentials once.
 
-Existing installations can apply database/add_events.sql once. It reuses the event and RSVP tables created by earlier versions, preserving their records. Previous event administrators need a PHP staff account. A single PHP server serves all pages.
+## Project guide
 
-## Upgrading the first milestone
-The core schema is compatible. Existing installations should keep their data, grant the app the write permissions above and apply **database/update_reference_prices.sql** if still using the original seed prices. Existing passwords and configuration belong only on your machine.
+| Path | Contents |
+| --- | --- |
+| `public/` | PHP page controllers and templates, stylesheet, JavaScript, drink photos and hero media |
+| `includes/` | PDO connection, session and form helpers, pricing, shared layout and drink cards |
+| `config/` | Database configuration template |
+| `database/` | Schema, SQL updates and local sample data |
+| `tests/` | PHP HTTP smoke checks and Python multi-user acceptance tests |
+| `scripts/` | Windows development-server launcher |
+| `docs/` | Implementation report and application screenshots |
 
-## Advance pickup
+See the [implementation report](docs/report.md) for request flow and table relationships, the [testing guide](TESTING.md) for repeatable checks, and the [mobile menu](docs/screenshots/mobile-menu.png) for the narrow-screen layout.
 
-Existing databases need database/add_pickup_time.sql applied once. Customers can request pickup as soon as ready or choose a future half-hour slot today or tomorrow, from 09:00 through 17:00 Naryn time. Staff see the requested time in the pickup queue.
+## Contributors
 
-## Expanded café menu
-
-For installations created before the expanded menu, run database/expand_menu.sql once as the database administrator. Fresh installations use database/schema.sql. Additional drink and topping prices are demo prices in KGS. Sugar controls added teaspoons; syrups and toppings may already be sweetened.
-
-## Prices and booking rules
-[Kulikov’s café menu](https://menu-coffee.kulikov.com/sydykova/products) is the reference for cappuccino from 190 KGS and latte from 230 KGS. Size, milk and syrup adjustments are project examples. Two medium oat cappuccinos with vanilla cost **2 × (190 + 20 + 25 + 10) = 490 KGS**. Orders are paid at pickup. Each table booking lasts one hour; choose a start time from 09:00 through 17:00 in Naryn.
-
-## Code and handoff
-| Location | Responsibility |
-|---|---|
-| public/ | Customer pages, staff desk, catalogue management and responsive stylesheet |
-| includes/ | Connection, session handling, permissions, request validation, pricing and shared layout |
-| config/ and database/ | Local connection template, schema, seeds and price update |
-| tests/ | Public HTTP checks and multi-user acceptance tests |
-| [Course report](docs/report.md) | Architecture, database relationships, HTTP flows and demo script |
-
-## Tests and screenshots
-GitHub Actions imports the schema into a disposable MariaDB database, checks PHP syntax, starts the app, runs both test suites, then captures representative pages. Open a successful run under **Actions → Backend smoke tests** and download **coffee-corner-screenshots**. For a local read-only smoke check, run **php tests/smoke.php http://127.0.0.1:18764** against the seed data. Run the full workflow suite in CI or against a disposable test installation; it creates accounts and orders and expects the CI database login.
-
-Existing installations can import database/add_room_tables.sql to expand the reservation floor plan to nine tables.
-
-Existing installations must import database/add_loyalty.sql once. New orders earn 10/20/25 tokens per small/medium/large cup when collected. Customers redeem blocks of 50 tokens for 50 KGS each. Cancelling a placed order restores its redeemed tokens.
+Ahmad Karim ([@meahmadkarim](https://github.com/meahmadkarim)), Maahnoor Rajan ([@MaahnoorRajan](https://github.com/MaahnoorRajan)) and Zulfiqar Ali ([@zulfiqaralixoono-png](https://github.com/zulfiqaralixoono-png)) developed Coffee Corner for Web and Internet Technologies at UCA Naryn. The [official team repository](https://github.com/MaahnoorRajan/CoffeeCorner) retains the shared contribution history.

@@ -14,6 +14,14 @@ GET menu.php?q=Latte reads matching available rows. POST review.php validates si
 | orders | References the purchaser and menu item. Stores name, options, quantity, unit price, total and status at purchase. |
 | cafe_tables | One named table has a fixed capacity and can be reserved across different hours. |
 | reservations | Links a user to a table and start time. A unique table/time pair prevents double booking even when requests arrive together. |
+| events_event | Stores the event description, UTC start time, publication status and capacity. |
+| events_rsvp | Links a name and email address to one event. The event/email pair is unique. |
+
+Registration hashes the password before inserting a customer. Sign-in verifies the hash, rotates the PHP session ID and issues a fresh CSRF token. Protected pages check the customer ID and staff pages also check the role in the database. Logout destroys the session and expires its cookie. The database configuration lives outside the public document root.
+
+The menu reads names, prices, descriptions and availability from the catalogue. A shared PHP template renders cards on Home and Menu. JavaScript enables the card flip, scroll entrance and steam controls. With scripts disabled, the details and customization link remain available. A reduced-motion preference selects the static poster.
+
+An event signup locks the published event row before checking remaining capacity and inserting the RSVP. Staff can review the guest list or unpublish the event. Event RSVPs are independent of customer accounts.
 
 Customers may cancel their own placed orders. Staff move orders from placed to preparing to ready to collected. Each update checks the expected old status. Cancelling a future reservation deletes the booking and makes the slot available again. Staff catalogue changes use create, read, update and delete operations.
 

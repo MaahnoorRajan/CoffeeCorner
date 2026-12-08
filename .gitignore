@@ -1,5 +1,10 @@
 /config/database.local.php
 .env
+.env.local
+/.vercel/
+/screenshots/
+.DS_Store
+Thumbs.db
 *.log
 
 /config/events.local.json
