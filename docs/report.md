@@ -19,7 +19,7 @@ GET menu.php?q=Latte reads matching available rows. POST review.php validates si
 
 Registration hashes the password before inserting a customer. Sign-in verifies the hash, rotates the PHP session ID and issues a fresh CSRF token. Protected pages check the customer ID and staff pages also check the role in the database. Logout destroys the session and expires its cookie. The database configuration lives outside the public document root.
 
-The menu reads names, prices, descriptions and availability from the catalogue. A shared PHP template renders cards on Home and Menu. JavaScript enables the card flip, scroll entrance and steam controls. With scripts disabled, the details and customization link remain available. A reduced-motion preference selects the static poster.
+The menu reads names, prices, descriptions and availability from the catalogue. A shared PHP template renders cards on Home and Menu. Square photo areas show each complete drink above a separate caption. JavaScript enables the card flip, scroll entrance and one brief play of the steam video. With scripts disabled, the details and customization link remain available. A reduced-motion preference selects the static poster.
 
 An event signup locks the published event row before checking remaining capacity and inserting the RSVP. Staff can review the guest list or unpublish the event. Event RSVPs are independent of customer accounts.
 

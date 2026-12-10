@@ -160,22 +160,6 @@ main:has(> .menu-hero) > :not(.menu-hero, script) { width: min(90%, 72rem); marg
 .menu-hero h1 { margin: 0; font-size: clamp(2.4rem, 4.6vw, 3.75rem); }
 .menu-hero p { margin: 14px 0 0; max-width: none; color: #F5E5D6; font-size: 1.1875rem; font-weight: 400; }
 .menu-hero-copy::after { content: ""; display: block; width: 3rem; height: 2px; margin-top: 1rem; background: #ca945e; }
-.menu-motion {
-  position: absolute;
-  right: 1rem;
-  bottom: 1rem;
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: 0;
-  background: #291a12c9;
-  border-color: #f5e5d677;
-}
-.menu-motion svg { width: 1rem; fill: currentColor; }
-.menu-motion[hidden], .menu-motion .play, .menu-motion.is-paused .pause { display: none; }
-.menu-motion.is-paused .play { display: block; }
-.menu-motion:focus-visible { outline-color: #fff5e8; }
 .menu-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-block: 1.4rem; }
 .menu-toolbar .chips { margin: 0; }
 @media (max-width: 700px) {
@@ -200,9 +184,8 @@ main:has(> .menu-hero) > :not(.menu-hero, script) { width: min(90%, 72rem); marg
   position: relative;
   width: 100%;
   min-width: 0;
-  aspect-ratio: 3 / 2;
-  min-height: 14rem;
-  max-height: 17.5rem;
+  aspect-ratio: 1 / 1.18;
+  min-height: 0;
   margin: 0;
   padding: 0;
   border: 0;
@@ -222,15 +205,14 @@ main:has(> .menu-hero) > :not(.menu-hero, script) { width: min(90%, 72rem); marg
   background: #654333;
   color: #FFF5E8;
 }
-.drink-front { display: none; }
+.drink-front { display: none; grid-template-rows: minmax(0, 1fr) auto; background: #d6aaa5; }
 .drink-caption {
-  position: absolute; inset: auto 0 0;
-  display: grid; gap: .15rem; padding: 3rem 1.125rem 1.125rem;
-  background: linear-gradient(transparent, rgb(34 20 14 / 58%) 58%, rgb(34 20 14 / 78%));
-  overflow-wrap: anywhere; font: 1.5rem/1.12 Georgia, serif; color: #fff5e8;
+  display: grid; gap: .15rem; padding: .7rem 1.125rem .8rem;
+  background: #654333;
+  overflow-wrap: anywhere; font: clamp(1.25rem, 2vw, 1.5rem)/1.12 Georgia, serif; color: #fff5e8;
 }
 .drink-caption small { font: .9375rem/1.4 "Segoe UI", Arial, sans-serif; color: #fff0da; }
-.drink-front img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.drink-front img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 .drink-back { overflow: auto; display: grid; text-align: center; }
 .drink-details { align-self: safe center; padding: .75rem 1.1rem; overflow-wrap: anywhere; }
 .drink-details h2 { margin: .25rem 0; font-size: clamp(1.4rem, 2vw, 1.85rem); }

@@ -17,14 +17,11 @@ $items = $stmt->fetchAll();
 require __DIR__ . '/../includes/header.php';
 ?>
 <div class="menu-hero">
-    <video muted loop playsinline autoplay aria-hidden="true" tabindex="-1" poster="images/menu-hero.webp" data-src="images/menu-hero.mp4"></video>
+    <video muted playsinline autoplay aria-hidden="true" tabindex="-1" poster="images/menu-hero.webp" data-src="images/menu-hero.mp4"></video>
     <div class="menu-hero-copy">
         <h1>Our Café Menu</h1>
         <p>Handcrafted coffee, comforting teas, and a moment to unwind.</p>
     </div>
-    <button type="button" class="menu-motion" aria-label="Pause steam animation" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M7 5h3v14H7zm7 0h3v14h-3z"/><path class="play" d="m8 4 12 8-12 8z"/></svg>
-    </button>
 </div>
 <script defer src="menu-hero.js"></script>
 <div class="menu-toolbar">

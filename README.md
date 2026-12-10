@@ -8,7 +8,7 @@ Coffee Corner is a university café project in Naryn, Kyrgyzstan. Customers can 
 
 ## Using the café
 
-- **Browse the menu.** Search by drink name or choose Coffee or Tea. Flip a card with a mouse, touch or keyboard to see its description and customize it. The steam animation has a pause button and a still-image fallback for reduced motion.
+- **Browse the menu.** Search by drink name or choose Coffee or Tea. Square drink photos show the full cup above its name and price. Flip a card with a mouse, touch or keyboard to see its description and customize it. The brief steam animation uses a still-image fallback for reduced motion.
 - **Order a drink.** Choose size, milk, syrup, temperature, sugar, espresso and topping. Review a server-calculated total for one to five cups. Signed-in customers can confirm an immediate or scheduled pickup, follow its status and cancel a placed order.
 - **Earn rewards.** Collected cups earn 10, 20 or 25 tokens by size. Redeem tokens in blocks of 50 for a 50 KGS discount. Cancelling an eligible order restores the redeemed tokens.
 - **Reserve or attend.** Signed-in customers can book a table for one to six people, on the hour from 09:00 through 17:00. Visitors can reserve an event seat by name and email while capacity remains.

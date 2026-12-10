@@ -23,7 +23,7 @@ with sync_playwright() as playwright:
     page.set_viewport_size({'width': 390, 'height': 844})
     page.goto(f'{base}/menu.php?category=Tea&q=Matcha')
     expect(page.locator('.drink-card')).to_have_count(1)
-    expect(page.locator('.menu-motion')).to_be_hidden()
+    expect(page.locator('.menu-motion')).to_have_count(0)
     assert not page.locator('video').evaluate('v => v.currentSrc')
     card = page.locator('.drink-card')
     card.tap()
