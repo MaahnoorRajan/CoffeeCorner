@@ -55,6 +55,18 @@ Existing installations can apply the relevant SQL updates in `database/` for pic
 
 ## Project guide
 
+### Shared cloud database
+
+The group has a **free Enzonic MariaDB 11.4** database named `coffee-corner-uca`.
+It contains the seven application tables, 13 menu items and nine café tables.
+Each teammate can run the PHP site locally against the same data:
+
+1. Install PHP 8.1+ with the **MySQLi** extension. Copy `config/database.cloud.example.php` to `config/database.local.php`.
+2. Ask the project owner for the database password privately. In PowerShell, set it for the current terminal with `$env:COFFEE_CLOUD_DB_PASSWORD = '<password>'`.
+3. From that same terminal, run `php -S 127.0.0.1:18764 -t public` and open the local site. Do not commit the password or `database.local.php`.
+
+The cloud connector uses certificate-verified TLS. The free service sleeps after five idle minutes and wakes on the next connection, so the first page load may take longer. Existing local MariaDB installations can continue to use their own ignored `database.local.php` instead. The cloud database starts with menu and table data; existing local customer and order records are separate.
+
 | Path | Contents |
 | --- | --- |
 | `public/` | PHP page controllers and templates, stylesheet, JavaScript, drink photos and hero media |

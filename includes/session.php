@@ -20,7 +20,7 @@ function verify_post(): void {
     }
 }
 
-function run_query(string $sql, array $values = []): PDOStatement {
+function run_query(string $sql, array $values = []): PDOStatement|CloudStatement {
     $stmt = db()->prepare($sql);
     $stmt->execute($values);
     return $stmt;

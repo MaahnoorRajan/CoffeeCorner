@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-function db(): PDO {
+function db(): PDO|CloudDb {
     static $db;
     if (!$db) {
         $config = require __DIR__ . '/../config/database.example.php';
@@ -9,11 +9,16 @@ function db(): PDO {
         if (is_file($local)) {
             $config = array_replace($config, require $local);
         }
-        $db = new PDO($config['dsn'], $config['user'], $config['password'], [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES => false,
-        ]);
+        if (isset($config['cloud'])) {
+            require_once __DIR__ . '/cloud-db.php';
+            $db = new CloudDb($config['cloud']);
+        } else {
+            $db = new PDO($config['dsn'], $config['user'], $config['password'], [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_EMULATE_PREPARES => false,
+            ]);
+        }
     }
     return $db;
 }
