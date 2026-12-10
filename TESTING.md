@@ -1,5 +1,11 @@
 # Testing Coffee Corner
 
+## Shared cloud acceptance check (10 December 2026)
+
+Using PHP 8.3.33 against the group's MariaDB cloud database, three labeled demo accounts were registered and the following browser-to-PHP-to-database flows passed: customer and staff sign-in, staff access restriction, order preview and placement, staff status changes through collection, loyalty earning and redemption, cancellation restoring redeemed tokens, table booking collision handling, staff booking view, temporary menu create/edit/delete, event publishing, RSVP duplicate protection and staff guest list. The temporary menu item was removed. Demo orders, bookings and three published events remain for presentation.
+
+The shared database is not used by CI because these checks change persistent presentation data. The repeatable suite below uses a disposable database and covers additional failure cases.
+
 ## Public smoke checks
 
 Start the PHP application with the supplied sample menu, then run:
