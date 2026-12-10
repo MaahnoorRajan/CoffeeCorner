@@ -16,9 +16,20 @@ Coffee Corner is a university café project in Naryn, Kyrgyzstan. Customers can 
 
 The hosted [visual preview](https://coffeecorner-kg.vercel.app/) demonstrates the interface. Use the PHP application below for accounts, orders and reservations.
 
-## Run locally
+## Run locally with the shared cloud database
 
-Install Git, PHP 8.1 or later with PDO MySQL, and MySQL 8.0.16+ or MariaDB 10.4+. PHP needs a writable session directory. The application uses native HTML forms, CSS, JavaScript and SQL. There is no package-install or frontend build step.
+This is the team setup. You do not need to install or import a local database. Install Git and PHP 8.1+ with the MySQLi extension; PHP also needs a writable session directory.
+
+1. Clone the repository with `git clone https://github.com/MaahnoorRajan/CoffeeCorner.git` and enter the `CoffeeCorner` folder.
+2. Copy `config/database.cloud.example.php` to `config/database.local.php`.
+3. Ask the project owner for the database password privately. In the PowerShell terminal where you will start PHP, set `$env:COFFEE_CLOUD_DB_PASSWORD = '<password>'`.
+4. From that same terminal, run `php -S 127.0.0.1:18764 -t public` and open [Coffee Corner on localhost](http://127.0.0.1:18764/). On Windows, `./scripts/start-local.ps1` also starts the server and accepts a PHP executable via `-Php`.
+
+The password and `config/database.local.php` must stay off GitHub. The free cloud database can sleep after five idle minutes, so the first page load may take longer. There is no package-install or frontend build step.
+
+## Run with an independent local database (optional)
+
+Install Git, PHP 8.1 or later with PDO MySQL, and MySQL 8.0.16+ or MariaDB 10.4+. PHP needs a writable session directory. This path keeps your test data separate from the team's shared database.
 
 1. Clone the team repository and enter its directory.
 
@@ -55,17 +66,11 @@ Existing installations can apply the relevant SQL updates in `database/` for pic
 
 ## Project guide
 
-### Shared cloud database
+### Shared cloud database details
 
 The group has a **free Enzonic MariaDB 11.4** database named `coffee-corner-uca`.
 It contains the seven application tables, 13 menu items and nine café tables.
-Each teammate can run the PHP site locally against the same data:
-
-1. Install PHP 8.1+ with the **MySQLi** extension. Copy `config/database.cloud.example.php` to `config/database.local.php`.
-2. Ask the project owner for the database password privately. In PowerShell, set it for the current terminal with `$env:COFFEE_CLOUD_DB_PASSWORD = '<password>'`.
-3. From that same terminal, run `php -S 127.0.0.1:18764 -t public` and open the local site. Do not commit the password or `database.local.php`.
-
-The cloud connector uses certificate-verified TLS. The free service sleeps after five idle minutes and wakes on the next connection, so the first page load may take longer. Existing local MariaDB installations can continue to use their own ignored `database.local.php` instead. The cloud database starts with menu and table data; existing local customer and order records are separate.
+The cloud connector uses certificate-verified TLS. The cloud database starts with menu and table data; existing local customer and order records are separate. See the shared cloud setup above for teammate instructions.
 
 | Path | Contents |
 | --- | --- |

@@ -9,7 +9,7 @@ final class CloudDb {
         $db = mysqli_init();
         $db->options(MYSQLI_OPT_SSL_VERIFY_SERVER_CERT, true);
         $db->ssl_set(null, null, null, null, null);
-        $db->real_connect($config['host'], $config['user'], $config['password'],
+        @$db->real_connect($config['host'], $config['user'], $config['password'],
             $config['database'], (int)($config['port'] ?? 3306), null, MYSQLI_CLIENT_SSL);
         $this->connection = $db;
     }
