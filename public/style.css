@@ -103,6 +103,14 @@ main:has(> .account-panel) {
 .account-panel h1 { font-size: clamp(2.2rem, 4vw, 3rem); text-align: center; }
 .account-panel p { text-align: center; }
 .account-panel form { gap: 1rem; justify-items: stretch; margin: 1.65rem 0 1.35rem; }
+.demo-login { border-top: 1px solid var(--line); padding-top: .75rem; }
+.demo-login > strong { display: block; margin-bottom: .55rem; color: var(--espresso); font-size: .9rem; }
+.demo-login-options { display: grid; gap: .4rem; }
+.demo-login-option { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .15rem .6rem; padding: .45rem .7rem; border: 1px solid var(--line); background: #f5e9dc; color: var(--ink); text-decoration: none; }
+.demo-login-option:hover, .demo-login-option[aria-current] { border-color: var(--rose); background: #e9d3c1; text-decoration: none; }
+.demo-login-option small { color: var(--muted); font-size: .76rem; overflow-wrap: anywhere; }
+.demo-login p { margin: .6rem 0 0; text-align: left; font-size: .86rem; }
+.demo-login code { color: var(--espresso); font-weight: 700; }
 .account-panel input, .account-panel button { border-radius: 0; }
 .account-panel button { margin-top: .35rem; font-weight: 600; }
 .account-panel > p:last-child { margin: 0; padding-top: 1.1rem; border-top: 1px solid var(--line); }
