@@ -57,6 +57,17 @@ header a[aria-current] { text-decoration: underline; text-decoration-thickness: 
 main { padding: clamp(2rem,5vw,4.5rem) 0; min-height: 68vh; }
 footer { border-top: 1px solid var(--line); padding: 1.4rem 0; color: var(--muted); }
 article, aside, .panel { background: var(--surface); border: 1px solid var(--line); padding: 1.4rem; border-radius: 1.2rem; margin: 1rem 0; }
+body:has(header a[aria-current="page"][href="events.php"]) main > article {
+  border: 1px solid #cdb5a3;
+  border-left: 4px solid var(--rose);
+  border-radius: 0;
+  background: linear-gradient(110deg, #f4e9dc, var(--surface) 72%);
+  box-shadow: 0 8px 22px #653a2c0d;
+}
+body:has(header a[aria-current="page"][href="events.php"]) main > article p:first-of-type {
+  color: var(--espresso);
+  font-weight: 600;
+}
 .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: 1rem; }
 form { display: grid; gap: .85rem; max-width: 38rem; justify-items: start; margin: 1rem 0; }
 header form { margin: 0; }
