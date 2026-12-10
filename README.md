@@ -70,7 +70,7 @@ Existing installations can apply the relevant SQL updates in `database/` for pic
 
 The group has a **free Enzonic MariaDB 11.4** database named `coffee-corner-uca`.
 It contains the seven application tables, 13 menu items and nine café tables.
-The cloud connector uses certificate-verified TLS. The shared database now includes clearly labeled demo customers, a staff account, sample orders and bookings, and three published café events. The three suggested accounts on the sign-in page use `demo@123` for presentation. Existing local customer and order records remain separate. See the shared cloud setup above for teammate instructions.
+The cloud connector uses certificate-verified TLS. The shared database now includes clearly labeled demo customers, a staff account, sample orders and bookings, and three published café events. Focusing the sign-in email field shows the three demo addresses; enter `demo@123` in the password field yourself. Existing local customer and order records remain separate. See the shared cloud setup above for teammate instructions.
 
 | Path | Contents |
 | --- | --- |

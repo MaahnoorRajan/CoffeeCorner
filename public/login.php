@@ -6,9 +6,6 @@ $demoAccounts = [
     'bek' => ['name' => 'Beknazar · Customer', 'email' => 'bek.demo@coffeecorner.test'],
     'staff' => ['name' => 'Barista · Staff', 'email' => 'staff.demo@coffeecorner.test'],
 ];
-$selectedDemo = $_GET['demo'] ?? '';
-$suggestedEmail = is_string($selectedDemo) && isset($demoAccounts[$selectedDemo])
-    ? $demoAccounts[$selectedDemo]['email'] : '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_post();
     $email = field('email');
@@ -28,13 +25,13 @@ require __DIR__ . '/../includes/header.php';
 ?>
 <section class="account-panel" aria-labelledby="account-heading">
 <h1 id="account-heading">Sign in</h1><?php if ($error): ?><p role="alert"><?= h($error) ?></p><?php endif ?>
-<form method="post"><?= token_field() ?><label>Email<input name="email" type="email" maxlength="254" required autocomplete="email" list="demo-email-list" value="<?= h(field('email') ?: $suggestedEmail) ?>"></label>
-<datalist id="demo-email-list"><?php foreach ($demoAccounts as $account): ?><option value="<?= h($account['email']) ?>"><?= h($account['name']) ?></option><?php endforeach ?></datalist>
-<div class="demo-login" aria-label="Demo accounts"><strong>Try a demo account</strong>
-<div class="demo-login-options"><?php foreach ($demoAccounts as $key => $account): ?>
-<a class="demo-login-option" href="login.php?demo=<?= h($key) ?>" <?= $selectedDemo === $key ? 'aria-current="true"' : '' ?>><span><?= h($account['name']) ?></span><small><?= h($account['email']) ?></small></a>
-<?php endforeach ?></div><p>Demo password: <code>demo@123</code></p></div>
-<label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+<form method="post"><?= token_field() ?>
+<div class="demo-email-field"><label>Email<input id="login-email" name="email" type="email" maxlength="254" required autocomplete="email" role="combobox" aria-autocomplete="list" aria-controls="demo-email-suggestions" aria-expanded="false" value="<?= h(field('email')) ?>"></label>
+<div id="demo-email-suggestions" class="demo-email-suggestions" role="listbox" aria-label="Demo email suggestions" hidden>
+<?php foreach ($demoAccounts as $account): ?><button type="button" role="option" data-demo-email="<?= h($account['email']) ?>"><span><?= h($account['email']) ?></span><small><?= h($account['name']) ?></small></button><?php endforeach ?>
+</div></div>
+<label>Password<input id="login-password" name="password" type="password" required autocomplete="current-password"></label>
 <button>Sign in</button></form><p>New here? <a href="register.php">Create an account</a></p>
 </section>
+<script src="demo-login.js" defer></script>
 <?php require __DIR__ . '/../includes/footer.php'; ?>
