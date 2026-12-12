@@ -8,6 +8,8 @@ function db(): PDO|CloudDb {
         $local = __DIR__ . '/../config/database.local.php';
         if (is_file($local)) {
             $config = array_replace($config, require $local);
+        } elseif (getenv('COFFEE_CLOUD_DB_PASSWORD')) {
+            $config = require __DIR__ . '/../config/database.cloud.example.php';
         }
         if (isset($config['cloud'])) {
             require_once __DIR__ . '/cloud-db.php';

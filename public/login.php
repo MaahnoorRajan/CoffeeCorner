@@ -6,6 +6,7 @@ $demoAccounts = [
     'bek' => ['name' => 'Beknazar · Customer', 'email' => 'bek.demo@coffeecorner.test'],
     'staff' => ['name' => 'Barista · Staff', 'email' => 'staff.demo@coffeecorner.test'],
 ];
+if (getenv('COFFEE_DISABLE_DEMO_STAFF') === '1') unset($demoAccounts['staff']);
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_post();
     $email = field('email');
@@ -13,6 +14,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $user = filter_var($email, FILTER_VALIDATE_EMAIL) && strlen($email) <= 254
         ? run_query('SELECT id,role,password_hash FROM users WHERE email=?', [$email])->fetch()
         : null;
+    if (getenv('COFFEE_DISABLE_DEMO_STAFF') === '1' && strcasecmp($email, 'staff.demo@coffeecorner.test') === 0) {
+        $user = null;
+    }
     if ($user && is_string($password) && strlen($password) <= 72 && !str_contains($password, "\0")
         && password_verify($password, $user['password_hash'])) {
         session_regenerate_id(true);

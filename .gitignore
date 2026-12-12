@@ -3,6 +3,7 @@
 .env.local
 /.vercel/
 /screenshots/
+/project-documents/
 .DS_Store
 Thumbs.db
 *.log

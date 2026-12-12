@@ -7,6 +7,13 @@ CREATE TABLE users (
     role ENUM('customer','staff') NOT NULL DEFAULT 'customer'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+CREATE TABLE web_sessions (
+    session_id VARBINARY(128) PRIMARY KEY,
+    payload MEDIUMBLOB NOT NULL,
+    expires_at DATETIME NOT NULL,
+    INDEX (expires_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 CREATE TABLE menu_items (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(80) NOT NULL UNIQUE,

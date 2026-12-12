@@ -2,8 +2,13 @@
 declare(strict_types=1);
 
 date_default_timezone_set('Asia/Bishkek');
+if (getenv('COFFEE_SESSION_STORE') === 'database') {
+    require_once __DIR__ . '/database-session.php';
+    session_set_save_handler(new DatabaseSessionHandler(), true);
+}
 session_start(['use_strict_mode' => 1, 'cookie_httponly' => true,
-    'cookie_samesite' => 'Lax', 'cookie_secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off']);
+    'cookie_samesite' => 'Lax', 'cookie_secure' => getenv('COFFEE_SECURE_COOKIES') === '1'
+        || (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')]);
 $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
 
 function token_field(): string {

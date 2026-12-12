@@ -14,7 +14,13 @@ Coffee Corner is a university café project in Naryn, Kyrgyzstan. Customers can 
 - **Reserve or attend.** Signed-in customers can book a table for one to six people, on the hour from 09:00 through 17:00. Visitors can reserve an event seat by name and email while capacity remains.
 - **Run the café.** Staff advance the pickup queue, check bookings by day, manage the drink catalogue, publish events and view guest lists.
 
-The hosted [visual preview](https://coffeecorner-kg.vercel.app/) demonstrates the interface. Use the PHP application below for accounts, orders and reservations.
+The [live Coffee Corner site](https://coffee-corner-uca.vercel.app/) runs the PHP application with the shared cloud database. The menu, accounts, pickup orders, loyalty rewards, reservations and events are available there.
+
+## Vercel deployment
+
+The production site runs on Vercel Hobby using the `Dockerfile` and `Caddyfile`. The production environment variable `COFFEE_CLOUD_DB_PASSWORD` is stored as a Vercel Secret; never add its value to GitHub. The container uses database-backed sessions so sign-in works across requests. Production hides the public demo staff login.
+
+The current Vercel project was deployed from a clean local copy. GitHub pushes do not automatically update the website until the repository is connected to Vercel or a teammate runs another deployment. To deploy an existing installation, add the `web_sessions` table with `database/add_web_sessions.sql` first; new databases get it from `database/schema.sql`.
 
 ## Run locally with the shared cloud database
 
@@ -69,7 +75,7 @@ Existing installations can apply the relevant SQL updates in `database/` for pic
 ### Shared cloud database details
 
 The group has a **free Enzonic MariaDB 11.4** database named `coffee-corner-uca`.
-It contains the seven application tables, 13 menu items and nine café tables.
+It contains eight application tables, 13 menu items and nine café tables.
 The cloud connector uses certificate-verified TLS. The shared database now includes clearly labeled demo customers, a staff account, sample orders and bookings, and three published café events. Focusing the sign-in email field shows the three demo addresses; enter `demo@123` in the password field yourself. Existing local customer and order records remain separate. See the shared cloud setup above for teammate instructions.
 
 | Path | Contents |
