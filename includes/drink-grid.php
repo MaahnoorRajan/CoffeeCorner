@@ -11,7 +11,10 @@
             <?php if ($photo): ?><img src="<?= h($photo) ?>" loading="lazy" alt=""><?php endif ?>
             <div class="drink-caption">
                 <span><?= h($item['name']) ?></span>
-                <small>From <?= (int)$item['base_price_kgs'] ?> KGS</small>
+                <div class="drink-caption-meta">
+                    <small>From <?= (int)$item['base_price_kgs'] ?> KGS</small>
+                    <small class="tap-hint">Tap for details</small>
+                </div>
             </div>
         </div>
         <div class="drink-back" id="details-<?= $id ?>">

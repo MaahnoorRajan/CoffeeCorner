@@ -37,7 +37,7 @@ require __DIR__.'/../includes/header.php';
 <?php if ($event): ?><h2>Guest list</h2>
 <?php $guests=run_query('SELECT name,email FROM events_rsvp WHERE event_id=? ORDER BY created_at,id',[$id])->fetchAll(); ?>
 <?php if (!$guests): ?><p>No signups yet.</p><?php endif ?>
-<ul><?php foreach ($guests as $guest): ?><li><?= h($guest['name']) ?> · <?= h($guest['email']) ?></li><?php endforeach ?></ul><?php endif ?>
-<h2>All events</h2><ul><?php foreach (run_query('SELECT id,title,published FROM events_event ORDER BY starts_at DESC') as $row): ?>
+<ul class="clean-list"><?php foreach ($guests as $guest): ?><li><?= h($guest['name']) ?> · <?= h($guest['email']) ?></li><?php endforeach ?></ul><?php endif ?>
+<h2>All events</h2><ul class="clean-list"><?php foreach (run_query('SELECT id,title,published FROM events_event ORDER BY starts_at DESC') as $row): ?>
 <li><a href="?id=<?= $row['id'] ?>"><?= h($row['title']) ?></a> · <?= $row['published']?'Published':'Draft' ?></li><?php endforeach ?></ul>
 <?php require __DIR__.'/../includes/footer.php'; ?>

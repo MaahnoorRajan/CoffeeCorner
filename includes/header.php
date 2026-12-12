@@ -25,9 +25,12 @@ if (isset($_SESSION['uid'])) {
 <body class="<?= $isShop ? 'shop' : ($page === 'index.php' ? 'home' : 'interior') ?>">
 <a class="skip-link" href="#main-content">Skip to main content</a>
 <header><nav aria-label="Main navigation"><a class="brand" href="index.php">Coffee Corner<span>.</span></a>
+<button type="button" class="nav-toggle quiet" aria-expanded="false" aria-controls="nav-links" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
+<div class="nav-links" id="nav-links">
 <?php foreach ($links as $href => $label): ?>
 <a href="<?= h($href) ?>" <?= $href === $page ? 'aria-current="page"' : '' ?>><?= h($label) ?></a>
 <?php endforeach ?>
 <?php if (isset($_SESSION['uid'])): ?><form action="logout.php" method="post"><?= token_field() ?><button class="quiet">Sign out</button></form>
-<?php else: ?><a class="quiet" href="login.php" <?= $page === 'login.php' ? 'aria-current="page"' : '' ?>>Sign in</a><?php endif ?></nav></header><main id="main-content" tabindex="-1">
+<?php else: ?><a class="quiet" href="login.php" <?= $page === 'login.php' ? 'aria-current="page"' : '' ?>>Sign in</a><?php endif ?>
+</div></nav></header><main id="main-content" tabindex="-1">
 <?php if (!empty($_SESSION['notice'])): ?><p class="notice" role="status"><?= h($_SESSION['notice']) ?></p><?php unset($_SESSION['notice']); endif ?>
