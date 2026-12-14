@@ -32,7 +32,7 @@ require __DIR__.'/../includes/header.php';
 <?php if (!$events): ?><p>No upcoming events. Check back for the next workshop.</p><?php endif ?>
 <?php foreach ($events as $event): ?>
 <article><?php if (!$id): ?><h2><a href="events.php?id=<?= $event['id'] ?>"><?= h($event['title']) ?></a></h2><?php endif ?>
-<p><?= h(date('D, j M Y · H:i',strtotime($event['starts_at'].' UTC'))) ?> (Naryn) · <?= (int)$event['remaining'] ?> seats available</p>
+<p><?= h(date('D, j M Y · H:i',strtotime($event['starts_at'].' UTC'))) ?> (Naryn) · <?= (int)$event['remaining'] ?> <?= (int)$event['remaining'] === 1 ? 'seat' : 'seats' ?> available</p>
 <p><?= nl2br(h($event['description'])) ?></p>
 <?php if ($id && $event['remaining']>0): ?>
 <form method="post"><?= token_field() ?><label>Name<input name="name" maxlength="80" required></label>

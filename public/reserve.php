@@ -43,7 +43,7 @@ require __DIR__ . '/../includes/header.php';
 <?php endforeach ?>
 <button>Find tables</button></form>
 <h2>Choose your table</h2>
-<p><?= h(date('D, j M', $time->getTimestamp())) ?> at <?= h($hour) ?>:00 · <?= $party ?> guests · Select a table, then confirm below.</p>
+<p><?= h(date('D, j M', $time->getTimestamp())) ?> at <?= h($hour) ?>:00 · <?= $party ?> <?= $party === 1 ? 'guest' : 'guests' ?> · Select a table, then confirm below.</p>
 <?php if (isset($notice)): ?><p role="alert"><?= h($notice) ?></p><?php endif ?>
 <form method="post" class="reservation-map"><?= token_field() ?>
 <input type="hidden" name="date" value="<?= h($date) ?>"><input type="hidden" name="hour" value="<?= $hour ?>"><input type="hidden" name="party" value="<?= $party ?>">
