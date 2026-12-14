@@ -5,7 +5,7 @@ $item = drink($_GET['id'] ?? null);
 $photo = drink_photo($item['name']);
 require __DIR__ . '/../includes/header.php';
 ?>
-<p><a href="menu.php">← Back to menu</a></p>
+<p><a href="menu.php"><span aria-hidden="true">←</span> Back to menu</a></p>
 <div class="drink-intro">
 <?php if ($photo): ?><img src="<?= h($photo) ?>" alt="<?= h($item['name']) ?>"><?php endif ?>
 <section><h1><?= h($item['name']) ?></h1><p><?= h($item['description']) ?></p>

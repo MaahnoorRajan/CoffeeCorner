@@ -25,7 +25,7 @@
                 <h2><a href="drink.php?id=<?= $id ?>"><?= h($item['name']) ?></a></h2>
                 <strong><?= (int)$item['base_price_kgs'] ?> KGS</strong>
                 <p><?= h($item['description']) ?></p>
-                <a class="button" href="drink.php?id=<?= $id ?>">Customize drink →</a>
+                <a class="button" href="drink.php?id=<?= $id ?>">Customize drink <span aria-hidden="true">→</span></a>
             </div>
         </div>
     </div>
