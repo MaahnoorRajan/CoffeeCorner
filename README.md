@@ -92,4 +92,4 @@ See the [implementation report](docs/report.md) for request flow and table relat
 
 ## Contributors
 
-Ahmad Karim ([@meahmadkarim](https://github.com/meahmadkarim)), Maahnoor Rajan ([@MaahnoorRajan](https://github.com/MaahnoorRajan)) and Zulfiqar Ali ([@zulfiqaralixoono-png](https://github.com/zulfiqaralixoono-png)) developed Coffee Corner for Web and Internet Technologies at UCA Naryn. The [official team repository](https://github.com/MaahnoorRajan/CoffeeCorner) retains the shared contribution history. See [CONTRIBUTING.md](CONTRIBUTING.md) for the team workflow.
+Maahnoor Rajan ([@MaahnoorRajan](https://github.com/MaahnoorRajan)), Ahmad Karim ([@meahmadkarim](https://github.com/meahmadkarim)) and Zulfiqar Ali ([@zulfiqaralixoono-png](https://github.com/zulfiqaralixoono-png)) developed Coffee Corner for Web and Internet Technologies at UCA Naryn. The [official team repository](https://github.com/MaahnoorRajan/CoffeeCorner) retains the shared contribution history. See [CONTRIBUTING.md](CONTRIBUTING.md) for the team workflow.
