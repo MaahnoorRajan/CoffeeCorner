@@ -7,8 +7,10 @@ $titles = $links + [
     'activity.php' => 'My activity',
     'drink.php' => 'Customize drink',
     'login.php' => 'Sign in',
+    'logout.php' => 'Sign out',
     'manage-events.php' => 'Manage café events',
     'manage-menu.php' => 'Manage menu',
+    'place-order.php' => 'Place order',
     'register.php' => 'Create an account',
     'review.php' => 'Review your drink',
     'staff.php' => 'Staff desk',
@@ -20,6 +22,8 @@ if (isset($_SESSION['uid'])) {
 ?>
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Coffee Corner in Naryn, Kyrgyzstan — browse handcrafted coffee and tea, customize drinks for pickup, reserve a table, and join café events.">
+<meta name="theme-color" content="#f1e5d4">
 <link rel="icon" type="image/jpeg" href="images/espresso.jpg">
 <title><?= isset($titles[$page]) ? h($titles[$page]) . ' | ' : '' ?>Coffee Corner</title><link rel="stylesheet" href="style.css"></head>
 <body class="<?= $isShop ? 'shop' : ($page === 'index.php' ? 'home' : 'interior') ?>">
