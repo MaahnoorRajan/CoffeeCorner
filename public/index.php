@@ -10,9 +10,9 @@ require __DIR__.'/../includes/header.php';
 <img class="cover-photo" src="images/house-cup.jpg" alt="Cream-topped café cup with a raspberry on a matching saucer"></div>
 </section>
 <div class="home-body">
-<?php if ($items): ?><section><div class="section-heading"><h2>From the menu</h2><a href="menu.php">Full menu →</a></div>
+<?php if ($items): ?><section><div class="section-heading"><h2>From the menu</h2><a href="menu.php">Full menu <span aria-hidden="true">→</span></a></div>
 <?php require __DIR__ . '/../includes/drink-grid.php'; ?>
 </section><?php endif ?>
-<section class="visit"><div><h2>Stay for a cup.</h2><p>Reserve a table for one to six guests. Sittings start on the hour, from 09:00 to 17:00.</p><a href="reserve.php">Find a table →</a></div>
-<div><h2>At the café</h2><p>Explore upcoming café events and save your seat.</p><a href="<?= h($eventsUrl) ?>">View events →</a></div></section></div>
+<section class="visit"><div><h2>Stay for a cup.</h2><p>Reserve a table for one to six guests. Sittings start on the hour, from 09:00 to 17:00.</p><a href="reserve.php">Find a table <span aria-hidden="true">→</span></a></div>
+<div><h2>At the café</h2><p>Explore upcoming café events and save your seat.</p><a href="<?= h($eventsUrl) ?>">View events <span aria-hidden="true">→</span></a></div></section></div>
 <?php require __DIR__.'/../includes/footer.php'; ?>
