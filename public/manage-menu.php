@@ -46,6 +46,6 @@ require __DIR__ . '/../includes/header.php';
 <label>Base price (KGS)<input name="price" type="number" min="1" max="65535" required value="<?= $item['base_price_kgs'] ?>"></label>
 <label><input type="checkbox" name="available" <?= $item['available']?'checked':'' ?>> Available to order</label>
 <button name="action" value="<?= $item['id']?'update':'create' ?>">Save drink</button></form>
-<h2>Catalogue</h2><?php foreach($all as $row): ?><article><h3><?= h($row['name']) ?></h3><p><?= $row['base_price_kgs'] ?> KGS · <?= $row['available']?'Available':'Hidden' ?></p>
-<div class="card-actions"><a class="quiet" href="?edit=<?= $row['id'] ?>">Edit drink</a><form method="post"><?= token_field() ?><input type="hidden" name="id" value="<?= $row['id'] ?>"><button name="action" value="delete">Delete drink</button></form></div></article><?php endforeach ?>
+<h2>Catalogue</h2><?php foreach($all as $row): ?><article><h3><?= h($row['name']) ?></h3><p><?= (int)$row['base_price_kgs'] ?> KGS · <?= $row['available']?'Available':'Hidden' ?></p>
+<div class="card-actions"><a class="quiet" href="?edit=<?= (int)$row['id'] ?>">Edit drink</a><form method="post"><?= token_field() ?><input type="hidden" name="id" value="<?= (int)$row['id'] ?>"><button name="action" value="delete">Delete drink</button></form></div></article><?php endforeach ?>
 <?php require __DIR__ . '/../includes/footer.php'; ?>
