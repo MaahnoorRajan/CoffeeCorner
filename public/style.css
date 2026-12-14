@@ -48,6 +48,7 @@ p { color: var(--muted); max-width: 62ch; }
 a { color: var(--espresso); text-underline-offset: .25em; }
 a:hover { text-decoration: underline; }
 :focus-visible { outline: 3px solid #964327; outline-offset: 3px; }
+.cover :focus-visible, .site-footer :focus-visible { outline-color: #fff5e8; }
 header { border-bottom: 1px solid var(--line); }
 header nav, main, footer, .home-body, .cover-inner { width: min(100% - 2rem, 72rem); margin: auto; }
 header nav { min-height: 5rem; display: flex; gap: clamp(.8rem,2.5vw,2.5rem); align-items: center; flex-wrap: wrap; padding: .8rem 0; }
