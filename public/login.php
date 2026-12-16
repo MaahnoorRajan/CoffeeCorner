@@ -35,7 +35,7 @@ require __DIR__ . '/../includes/header.php';
 <?php foreach ($demoAccounts as $account): ?><button type="button" role="option" data-demo-email="<?= h($account['email']) ?>"><span><?= h($account['email']) ?></span><small><?= h($account['name']) ?></small></button><?php endforeach ?>
 </div></div>
 <label>Password<input id="login-password" name="password" type="password" maxlength="72" required autocomplete="current-password"></label>
-<button>Sign in</button></form><p>New here? <a href="register.php">Create an account</a></p>
+<button class="button">Sign in</button></form><p>New here? <a href="register.php">Create an account</a></p>
 </section>
 <script src="demo-login.js" defer></script>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

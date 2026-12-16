@@ -82,7 +82,36 @@ input, select, textarea, button, .button { font: inherit; }
 input, select, textarea { min-width: 0; max-width: 100%; border: 1px solid #ac9483; border-radius: .7rem; background: #fffdf9; padding: .7rem .9rem; color: var(--ink); }
 textarea { width: 100%; min-height: 6.5rem; resize: vertical; }
 button,.button,.quiet { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-height: 44px; border: 1px solid transparent; border-radius: 2rem; background: var(--espresso); color: #fffaf1; padding: .62rem 1.25rem; cursor: pointer; text-decoration: none; }
-button:hover,.button:hover { background: #482920; text-decoration: none; }
+button:not(:where(.button)):hover { background: #482920; text-decoration: none; }
+.button {
+  --curtain-fill: var(--ink);
+  --curtain-text: #fff;
+  --curtain-transition: 600ms cubic-bezier(.4, 0, .2, 1);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color var(--curtain-transition);
+}
+/* Keep the sweep above the base fill and behind the label and arrow. */
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--curtain-fill);
+  transform: scaleX(var(--curtain-open, 0));
+  transform-origin: left;
+  transition: transform var(--curtain-transition);
+}
+.button:hover { text-decoration: none; }
+.button:focus-visible { --curtain-open: 1; color: var(--curtain-text); }
+@media (hover: hover) and (pointer: fine) {
+  .button:hover { --curtain-open: 1; color: var(--curtain-text); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button, .button::before { transition: none; }
+}
 .quiet { color: var(--espresso); background: transparent; border-color: var(--line); }
 .quiet:hover { color: var(--ink); background: #f2d9c2; }
 .status,.notice,[role=alert] { background: #f4e0cc; padding: .65rem 1rem; border-radius: .7rem; }
@@ -238,8 +267,8 @@ main:has(> .menu-hero) > :not(.menu-hero, script) { width: min(100% - 2rem, 72re
 .cup-icon { display: block; width: 1.8rem; height: 1.6rem; margin: auto; color: #EBC6A4; }
 .drink-details strong { color: #EBC6A4; }
 .drink-details p { color: #F5E5D6; line-height: 1.35; margin: .4rem auto .7rem; }
-.drink-details .button { background: #EFC49E; color: #513326; font-weight: 600; }
-.drink-details .button:hover { background: #ffe2c4; }
+:where(.drink-details) .button { --curtain-fill: #ffe2c4; --curtain-text: var(--ink); background: #EFC49E; color: #513326; font-weight: 600; }
+
 .drink-card :focus-visible { outline-color: white; }
 .drink-card:has(.flip-toggle:focus-visible) { outline: 3px solid var(--espresso); outline-offset: 3px; }
 .flip-toggle:not([hidden]) {

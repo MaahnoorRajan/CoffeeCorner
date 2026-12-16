@@ -54,5 +54,5 @@ foreach ($days as $day => $times): ?>
 </div></fieldset>
 <?php endforeach ?>
 </details></fieldset>
-<button>Preview price</button></form>
+<button class="button">Preview price</button></form>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

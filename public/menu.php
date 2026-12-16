@@ -37,7 +37,7 @@ require __DIR__ . '/../includes/header.php';
 <form method="get" class="searchbar" role="search">
 <input type="hidden" name="category" value="<?= h($category) ?>">
 <label class="menu-search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
-<input type="search" name="q" maxlength="160" aria-label="Search drinks" placeholder="Search drinks" value="<?= h($q) ?>"></label><button>Search</button></form>
+<input type="search" name="q" maxlength="160" aria-label="Search drinks" placeholder="Search drinks" value="<?= h($q) ?>"></label><button class="button">Search</button></form>
 </div>
 <?php if (!$items): ?><p>No drinks match. <a href="menu.php">Clear filters</a></p><?php endif ?>
 <?php require __DIR__ . '/../includes/drink-grid.php'; ?>

@@ -37,7 +37,7 @@ require __DIR__ . '/../includes/header.php';
 <option value="<?= $n ?>"><?= $discount ?> tokens · pay <?= $price['total'] - $discount ?> KGS</option>
 <?php endfor ?></select></label>
 <?php endif ?>
-<input type="hidden" name="key" value="<?= $_SESSION['draft']['key'] ?>"><button>Confirm pickup order</button></form>
+<input type="hidden" name="key" value="<?= $_SESSION['draft']['key'] ?>"><button class="button">Confirm pickup order</button></form>
 <?php else: ?><p><a href="login.php">Sign in</a> to configure and confirm a pickup order.</p><?php endif ?>
 <a href="drink.php?id=<?= (int)$item['id'] ?>">Change options</a></article></div>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

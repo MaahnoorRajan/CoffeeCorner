@@ -41,7 +41,7 @@ require __DIR__ . '/../includes/header.php';
 <span><?= $field === 'hour' ? $value.':00' : $value ?></span></label>
 <?php endforeach ?></div></fieldset>
 <?php endforeach ?>
-<button>Find tables</button></form>
+<button class="button">Find tables</button></form>
 <h2>Choose your table</h2>
 <p><?= h(date('D, j M', $time->getTimestamp())) ?> at <?= h($hour) ?>:00 · <?= $party ?> <?= $party === 1 ? 'guest' : 'guests' ?> · Select a table, then confirm below.</p>
 <?php if (isset($notice)): ?><p role="alert"><?= h($notice) ?></p><?php endif ?>
@@ -60,6 +60,6 @@ require __DIR__ . '/../includes/header.php';
 </label>
 <?php endforeach ?>
 </div><div class="room-entry" aria-hidden="true">Entrance</div></div></div>
-<?php if ($available): ?><button>Confirm table reservation</button><?php else: ?><p>No tables available. Try another hour or date.</p><?php endif ?>
+<?php if ($available): ?><button class="button">Confirm table reservation</button><?php else: ?><p>No tables available. Try another hour or date.</p><?php endif ?>
 </form>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

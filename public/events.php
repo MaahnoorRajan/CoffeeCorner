@@ -36,6 +36,6 @@ require __DIR__.'/../includes/header.php';
 <p><?= nl2br(h($event['description'])) ?></p>
 <?php if ($id && $event['remaining']>0): ?>
 <form method="post"><?= token_field() ?><label>Name<input name="name" maxlength="80" required autocomplete="name"></label>
-<label>Email<input name="email" type="email" maxlength="254" required autocomplete="email"></label><button>Reserve a seat</button></form>
+<label>Email<input name="email" type="email" maxlength="254" required autocomplete="email"></label><button class="button">Reserve a seat</button></form>
 <?php endif ?></article><?php endforeach ?>
 <?php require __DIR__.'/../includes/footer.php'; ?>
